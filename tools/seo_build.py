@@ -1312,6 +1312,8 @@ GEPT_DATES = [   # (last day shown, levels, kind, date label, text) — kind reg
     ("2028-01-18", "hi", "results", "2028/1/18（二）", "中高級說寫（12/18 場）成績公布"),
 ]
 GEPT_LEVEL = [("gept-kids", "kids"), ("gept-elementary", "e"), ("gept-intermediate", "i"), ("gept-high-intermediate", "hi")]
+GEPT_PREP = [("e", "/gept-elementary-exam-prep/", "初級"), ("i", "/gept-intermediate-exam-prep/", "中級"),
+             ("hi", "/gept-high-intermediate-speaking-writing/", "中高級複試")]
 GEPT_HUBS = {"gept", "gept-practice-tests"}
 GEPT_DATE_PAGES = GEPT_HUBS | {"gept-results-lookup", "gept-kids-guide", "gept-kids-practice", "gept-elementary-guide",
     "gept-elementary-practice", "gept-elementary-speaking-writing", "gept-elementary-vocabulary",
@@ -1349,6 +1351,12 @@ def gept_dates(html, rel, today=None):
         + "".join(f'<li data-gd-end="{r[0]}"><b>{r[3]}</b>{r[4]}</li>' for r in rs) + "</ul></div>"
         for h, rs in cols)
     more = "" if slug == "gept-results-lookup" else ' · <a href="/gept-results-lookup/">成績怎麼查</a>'
+    # 11-28: the three exam-prep pages (11-22) had one inbound link each (the /gept/ hub) and Google had not
+    # crawled them in 6 days ("Discovered - currently not indexed"). The dates box sits on the 16 busiest GEPT
+    # pages, so it now points at the prep page for the page's level (all three on the hubs and mixed pages).
+    prep = [(k, u, t) for k, u, t in GEPT_PREP if (lv is None or lv == k) and u.strip("/") != slug]
+    if lv != "kids" and prep:
+        more += " · 考前準備：" + "、".join(f'<a href="{u}">{t}</a>' for _, u, t in prep)
     title = ("全民英檢成績公布日" if slug == "gept-results-lookup" else
              "小學英檢近期日程" if lv == "kids" else "全民英檢近期日程")
     # every upcoming row is rendered; the stylesheet shows the first 4 (6 on the results page), so
