@@ -118,7 +118,7 @@
     </aside>
   </div>
 </section>
-<template id="pkm-after"><p class="pkm-after"><span>剛才做的是考試裡的一個部分。正式考試要一次做完整份，想先計時練一整份嗎？</span><a href="#pack-offer">看 FCE 原創模擬試卷 9 份 ↓</a></p></template>
+<template id="pkm-after"><p class="pkm-after"><span>剛才做的是考試裡的一個部分。正式考試要一次做完整份，想先計時練一整份嗎？</span><b class="pkm-after-p">FCE 原創模擬試卷 9 份・NT$590</b><span class="pkm-after-b"><a href="https://line.me/R/oaMessage/%40americanenglish/?%E6%88%91%E6%83%B3%E8%B3%BC%E8%B2%B7%E5%8A%8D%E6%A9%8B%E8%8B%B1%E6%AA%A2%E6%A8%A1%E6%93%AC%E8%A9%A6%E9%A1%8C%EF%BC%9A%E5%96%AE%E4%B8%80%E7%B4%9A%E5%88%A5%E5%85%A8%E5%A5%97%209%20%E4%BB%BD%EF%BC%88NT%24590%EF%BC%89%E3%80%82%E5%AD%A9%E5%AD%90%E8%A6%81%E8%80%83%E7%9A%84%E7%B4%9A%E5%88%A5%E6%98%AF%EF%BC%9AFCE" target="_blank" rel="noopener" data-pack-tier="9" data-pack-level="FCE" data-pack-product="cambridge" class="pkm-line">LINE 購買</a><a href="https://americanenglish.lemonsqueezy.com/checkout/buy/3ce2b669-a367-4d29-ade5-dd9aed8c9868?checkout[billing_address][country]=TW" data-pack-tier="9" data-pack-level="FCE" data-pack-product="cambridge" class="pkm-card">線上刷卡</a></span><a href="#pack-offer" class="pkm-go">看試卷內容與其他方案 ↓</a></p></template>
 <script>(function(){var c=document.getElementById('pack-offer');if(!c)return;
 var l=c.querySelector('.pkm-line'),k=c.querySelector('.pkm-card');
 function set(a,h,d){if(!a||!h)return;a.href=h;a.setAttribute('data-pack-level',d.key);a.setAttribute('data-pack-tier',d.tier);}
@@ -126,13 +126,16 @@ c.querySelectorAll('.pkm-tier input').forEach(function(r){r.addEventListener('ch
 if(typeof window.gtag==='function')window.gtag('event','pack_level_pick',{level:d.key,tier:d.tier,page_path:location.pathname});});});
 })();</script>
 <style>.pkm-after{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;padding:10px 14px;background:#FFFBEF;border:1.5px solid var(--yellow);border-radius:12px;font-size:15px;line-height:1.65;color:#333c4d}
-.pkm-after[hidden]{display:none}.pkm-after span{flex:1 1 260px}
-.pkm-after a{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;line-height:1.4;text-decoration:none;border-radius:999px;padding:6px 14px;background:var(--yellow);color:var(--navy);white-space:nowrap}
+.pkm-after[hidden]{display:none}.pkm-after>span:first-child{flex:1 1 100%}
+.pkm-after-p{flex:1 1 220px;color:var(--navy);font-size:15.5px;line-height:1.5}.pkm-after-b{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 auto}
+.pkm-after a{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;line-height:1.4;text-decoration:none;border-radius:999px;padding:9px 18px;min-height:42px;display:inline-flex;align-items:center;background:var(--yellow);color:var(--navy);white-space:nowrap;box-sizing:border-box}
+.pkm-after a.pkm-card{background:#fff;border:1.5px solid rgba(26,39,82,.35)}
+.pkm-after a.pkm-go{background:none;padding:6px 2px;min-height:0;font-size:14px;color:var(--blue-ink,#0B6FB8);text-decoration:underline}
 .pkm.pkm-hi{outline:3px solid var(--yellow);outline-offset:3px}</style>
 <script>(function(){function go(){var t=document.getElementById('pkm-after'),sc=document.getElementById('score'),c=document.getElementById('pack-offer');
 if(!t||!sc||!c||!t.content)return;var row=sc.parentNode,p=t.content.firstElementChild.cloneNode(true);row.parentNode.insertBefore(p,row.nextSibling);
 function sync(){p.hidden=!sc.classList.contains('show');}sync();new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});
-p.querySelector('a').addEventListener('click',function(e){e.preventDefault();
+p.querySelector('a.pkm-go').addEventListener('click',function(e){e.preventDefault();
 c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
 c.classList.add('pkm-hi');setTimeout(function(){c.classList.remove('pkm-hi');},1800);
 var m=sc.textContent.match(/(\d+)\s*\/\s*(\d+)/),k=c.querySelector('.pkm-tier input:checked');
@@ -406,6 +409,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   });
 })();
 </script>
-<script src="/assets/app.js?v=e5e0f9d8"></script>
+<script src="/assets/app.js?v=a4de2ba4"></script>
 </body>
 </html>

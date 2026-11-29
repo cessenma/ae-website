@@ -363,7 +363,7 @@
       // and a card that still takes orders on LINE is a lead, not a checkout
       var prod = ck.getAttribute('data-pack-product') || 'cambridge';
       var viaLine = /line\.me|lin\.ee/.test(ck.getAttribute('href') || '');
-      if(typeof window.gtag === 'function') window.gtag('event', 'exam_pack_tap', { tier: t, level: lv, product: prod, page_path: location.pathname, link_text: viaLine ? 'line' : 'checkout' });
+      if(typeof window.gtag === 'function') window.gtag('event', 'exam_pack_tap', { tier: t, level: lv, product: prod, page_path: location.pathname, link_text: (viaLine ? 'line' : 'checkout') + (ck.closest('.pkm-after') ? '-score' : '') });
       var v = t === '54' ? 1770 : t === '36' ? 1190 : t === '27' ? 890 : 590;
       try{ if(window.fbq) fbq('track', viaLine ? 'Lead' : 'InitiateCheckout', { content_name: (prod === 'gept' ? 'gept_pack_' : 'exam_pack_') + t + '_' + lv, content_category: prod === 'gept' ? 'gept_pack' : 'exam_pack', value: v, currency: 'TWD' }); }catch(err){}
       return;
