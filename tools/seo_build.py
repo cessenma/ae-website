@@ -1201,7 +1201,7 @@ SEASON_JS = ('<script>(function(){var d=new Date(Date.now()+288e5).toISOString()
              'a.parentNode.style.display=(a.dataset.from<=d&&d<=a.dataset.to)?"":"none";});})();</script>')
 SEASONS = [   # (first day, last day, page, icon, headline, line) — Taiwan dates, festival dates checked
     ("2026-10-01", "2026-10-31", "halloween-english", "🎃", "萬聖節（10/31）快到了", "萬聖節英文怎麼說？祝福語、單字、課堂遊戲一次學會"),
-    ("2026-11-01", "2026-12-25", "christmas-english", "🎄", "聖誕節（12/25）快到了", "聖誕快樂英文祝福 50 句、卡片範例、50 個單字"),
+    ("2026-11-01", "2026-12-25", "christmas-english", "🎄", "聖誕節（12/25）快到了", "聖誕快樂英文祝福 100 句、卡片範例、50 個單字"),
     ("2026-12-26", "2027-01-01", "new-year-english", "🎆", "新年（1/1）快到了", "新年快樂英文祝福語、單字與 email 範本"),
     ("2027-01-02", "2027-02-06", "new-year-english", "🧧", "農曆新年（2/6）快到了", "新年快樂英文、紅包與年夜飯的英文說法"),
     ("2027-02-07", "2027-02-14", "valentines-day-english", "💌", "情人節（2/14）快到了", "給朋友、家人的英文祝福與卡片寫法"),
