@@ -943,6 +943,7 @@ H1_WBR = {
     "jobs-english": [("108 種工作的英文說法與", "108&nbsp;種工作的<wbr>英文說法<wbr>與"),       # as generated
                      ("108&nbsp;種工作的英文說法與", "108&nbsp;種工作的<wbr>英文說法<wbr>與")],  # after a build
     "linguaskill-guide": [("成績對照與報名指南", "成績對照與<wbr>報名指南")],
+    "chinese-name-to-english": [("護照英文名字線上查", "護照英文名字<wbr>線上查")],   # 「線｜上查」 split (12-01)
     "how-to-choose-banqiao-english-cram-school": [("美籍教師直說<em>", "美籍教師直說<wbr><em>")],   # 「直說你｜不敢問」 split
 }
 for _n in range(1, 8):                                                     # 「閱讀與英｜語運用」 split a word
