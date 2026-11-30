@@ -443,6 +443,10 @@
 "date": "2026-11-18",
 "hash": "be32381e1fad36fcc36dc1cd4c6c78d7"
 },
+"assets/downloads/ae-phonics-flashcards-a4.pdf": {
+"date": "2026-12-01",
+"hash": "24f64f3936a1d3765c2256ab437534eb"
+},
 "assets/downloads/ae-phonics-rules-chart-a4.pdf": {
 "date": "2026-10-02",
 "hash": "1576efaaa9c6012bd4e5f30e2108d93f"
@@ -976,8 +980,8 @@
 "hash": "5d010b93d69ca57daa3c4ca6390f980b"
 },
 "download": {
-"date": "2026-10-08",
-"hash": "d3750295f94f3785c4b2f7b640c4b004"
+"date": "2026-12-01",
+"hash": "777b1a51362a2e5a71b531bcf52c81d3"
 },
 "dragon-boat-festival-english": {
 "date": "2026-10-22",
@@ -2060,8 +2064,8 @@
 "hash": "c67a52cf69c35b8dd6d8bf8f879ca1ee"
 },
 "phonics-rules-chart": {
-"date": "2026-10-02",
-"hash": "b76b506f3f7a5287c3ffb9af241e2ce2"
+"date": "2026-12-01",
+"hash": "01992a7140505ac6acc8dc4871530b14"
 },
 "plural-s-past-ed-pronunciation": {
 "date": "2026-10-19",
