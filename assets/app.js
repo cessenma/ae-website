@@ -529,3 +529,62 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* Checkout pop-up (2026-12-04, Chris: "make this page a pop up instead of moving to another page entirely").
+   Any link to our own checkout (/pay/buy/<product>) opens it over the page in a pop-up (same site: an iframe
+   with ?embed=1). Pressing pay inside it moves the whole window to NewebPay's payment page — card entry and
+   Apple Pay cannot run inside a frame. Esc, the ×, a tap outside, or the phone's Back button close it.
+   Ctrl/⌘/middle-click still open a new tab, and the link works as a normal link if this script never runs. */
+(function(){
+  var box=null, frame=null, last=null, css=false;
+  function style(){
+    if(css) return; css=true;
+    var s=document.createElement('style');
+    s.textContent='.aepay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center}'
+      +'.aepay-bg{position:absolute;inset:0;background:rgba(26,39,82,.45)}'
+      +'.aepay-sheet{position:relative;background:#fff;border-radius:18px;width:min(560px,94vw);max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-shadow:0 20px 60px rgba(0,0,0,.25)}'
+      +'.aepay-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 6px 18px;background:#fff;border-bottom:1px solid #eef1f5}'
+      +'.aepay-top b{font-size:15px;color:#1A2752}'
+      +'.aepay-x{width:40px;height:40px;border-radius:50%;border:0;background:#f1f3f6;color:#1A2752;font-size:24px;line-height:40px;cursor:pointer;padding:0}'
+      +'.aepay iframe{display:block;width:100%;height:560px;border:0;opacity:0;transition:opacity .15s}.aepay.ready iframe{opacity:1}'
+      +'.aepay-load{position:absolute;left:0;right:0;top:120px;text-align:center;color:#5b6675;font-weight:700}.aepay.ready .aepay-load{display:none}'
+      +'@media (max-width:600px){.aepay{align-items:flex-end}.aepay-sheet{width:100vw;max-height:94vh;border-radius:18px 18px 0 0}}';
+    document.head.appendChild(s);
+  }
+  function close(fromBack){
+    if(!box) return;
+    box.remove(); box=null; frame=null;
+    document.documentElement.style.overflow='';
+    if(last && last.focus) last.focus();
+    if(!fromBack && history.state && history.state.aepay) history.back();
+  }
+  function open(href, a){
+    style(); last=a;
+    box=document.createElement('div'); box.className='aepay';
+    box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','線上付款');
+    box.innerHTML='<div class="aepay-bg"></div><div class="aepay-sheet"><div class="aepay-top"><b>線上付款</b>'
+      +'<button type="button" class="aepay-x" aria-label="關閉">×</button></div><div class="aepay-load">載入中…</div><iframe title="線上付款"></iframe></div>';
+    frame=box.querySelector('iframe');
+    frame.addEventListener('load', function(){ if(box) box.classList.add('ready'); });
+    frame.src=href+(href.indexOf('?')<0?'?':'&')+'embed=1';
+    box.querySelector('.aepay-bg').addEventListener('click', function(){ close(); });
+    box.querySelector('.aepay-x').addEventListener('click', function(){ close(); });
+    document.body.appendChild(box);
+    document.documentElement.style.overflow='hidden';
+    try{ history.pushState({aepay:1}, ''); }catch(_){}
+    box.querySelector('.aepay-x').focus();
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && box) close(); });
+  window.addEventListener('popstate', function(){ if(box) close(true); });
+  window.addEventListener('message', function(e){
+    if(e.origin!==location.origin || !frame || !e.data || e.data.ae!=='buy-h') return;
+    frame.style.height=Math.max(200, Math.ceil(e.data.h)+2)+'px';
+  });
+  document.addEventListener('click', function(e){
+    if(e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a=e.target.closest ? e.target.closest('a[href^="/pay/buy/"]') : null;
+    if(!a || a.target==='_blank') return;
+    e.preventDefault();
+    open(a.getAttribute('href'), a);
+  });
+})();
