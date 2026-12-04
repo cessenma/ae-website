@@ -431,7 +431,10 @@ def pay_safe(kind, price, waiver=False):
     GA4 30 days: 21 people opened a checkout, 5 paid; the Lemon Squeezy form is English, charges in US dollars
     and has no LINE Pay / ATM, so the page says so up front and gives facts a parent can check."""
     usd = round(price / USD_RATE)
-    line = (f'<div class="bp-line"><p>{Z("<b>不方便線上刷卡？</b>按「用 LINE 訂購（可轉帳）」，我們在 LINE 上回你轉帳帳號，收到款項後直接把下載連結傳給你。", "<b>Not comfortable paying by card online?</b> Tap “Order on LINE (bank transfer)”. We reply on LINE with the account to transfer to, and send you the download link once the payment arrives.")}</p>'
+    line_zh = (Z("<b>想用轉帳付款，或想先問問題？</b>按「用 LINE 訂購（可轉帳）」，我們在 LINE 上回你轉帳帳號，收到款項後直接把下載連結傳給你。",
+                 "<b>Want to pay by bank transfer, or ask first?</b> Tap “Order on LINE (bank transfer)”. We reply on LINE with the account to transfer to, and send you the download link once the payment arrives.")
+               if PAY == "newebpay" else None)
+    line = (f'<div class="bp-line"><p>{line_zh or Z("<b>不方便線上刷卡？</b>按「用 LINE 訂購（可轉帳）」，我們在 LINE 上回你轉帳帳號，收到款項後直接把下載連結傳給你。", "<b>Not comfortable paying by card online?</b> Tap “Order on LINE (bank transfer)”. We reply on LINE with the account to transfer to, and send you the download link once the payment arrives.")}</p>'
             f'<a class="btn btn-outline" href="{LINE}" target="_blank" rel="noopener" data-book="{kind}" data-book-item="line-order">{Z("用 LINE 訂購（可轉帳）", "Order on LINE (bank transfer)")}</a></div>')
     who = [Z(f"私立埃森美語文理短期補習班，新北市政府立案：社補教社字第115026號。可以到政府的<a href='{BSB}' target='_blank' rel='noopener'>短期補習班資訊管理系統</a>查。", "私立埃森美語文理短期補習班 (the school's registered name), registered with the New Taipei City Government: 社補教社字第115026號. You can look it up on the government's cram-school information system (link)."),
            Z("統一編號 61476523。", "Tax ID (統一編號) 61476523."),
@@ -450,8 +453,12 @@ def pay_safe(kind, price, waiver=False):
                  f"You are charged in NT dollars: NT${price} is NT${price}. Your statement shows a Taiwanese merchant, with no foreign-transaction fee."),
                Z("付款完成，頁面馬上出現下載按鈕，點了就能下載。",
                  "Once you pay, the page shows the download buttons right away."),
-               Z("用國外發行的信用卡？付款頁上有「國際信用卡付款」的連結。",
-                 "Card issued outside Taiwan? The payment page has an “international card” link.")]
+               Z("用國外發行的信用卡？按「線上付款」後的確認頁上，有「國際信用卡付款」的連結。",
+                 "Card issued outside Taiwan? After you tap “pay online”, the confirmation page has an “international card” link.")]
+    if waiver and PAY == "newebpay":   # the checkout page asks for the tick itself (/pay/buy/)
+        pay.append(Z("這是數位內容，付款後立刻提供下載；依《通訊交易解除權合理例外情事適用準則》第 2 條第 5 款，付款前會請你勾選同意：下載後不適用七天解除權。",
+                     "This is digital content delivered right after payment; under Article 2(5) of the rules on exceptions to the 7-day cancellation right, before paying you tick a box agreeing that the 7-day cancellation right does not apply once downloaded."))
+        waiver = False
     if waiver:
         # The exam-pack pages had no word on the 7-day cancellation right (audit 11-17: 2 of 144 selling pages).
         # Same sentence as the readers and grammar pages, which carry it in their own fine print.
@@ -810,8 +817,8 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
   <div class="wrap">
     <p class="bp-fine">{Z("每本書都有 PDF（A5，可以自己印）和翻頁電子書（在電腦上解壓縮後點開 index.html，不用網路也能讀；手機、平板看 PDF 最方便）。翻頁電子書可以邊聽邊讀，唸到的字會亮起來，也可以放慢速度。家庭自用；學校或補習班要全班用，請先 <a href='" + LINE + "' target='_blank' rel='noopener'>LINE 問我們</a>。",
         "Every book comes as a PDF (A5, print it yourself) and a flip book (unzip on a computer and open index.html, no internet needed; on a phone or tablet the PDF is easiest). The flip books read aloud, lighting up each word, and the reading can be slowed down. For family use; for a whole class at a school or cram school, ask us on LINE first.")}<br>
-    {Z("這是數位內容，付款後立刻提供下載；依《通訊交易解除權合理例外情事適用準則》第 2 條第 5 款，按下購買即表示你同意不適用七天解除權。請先免費讀第 1 級再決定。",
-       "This is digital content delivered right after payment; under Article 2(5) of the rules on exceptions to the 7-day cancellation right, clicking buy means you agree the 7-day cancellation does not apply. Please read Level 1 free before deciding.")}<br>
+    {Z("這是數位內容，付款後立刻提供下載；依《通訊交易解除權合理例外情事適用準則》第 2 條第 5 款，" + ("付款前會請你勾選同意：下載後不適用七天解除權。" if PAY == "newebpay" else "按下購買即表示你同意不適用七天解除權。") + "請先免費讀第 1 級再決定。",
+       "This is digital content delivered right after payment; under Article 2(5) of the rules on exceptions to the 7-day cancellation right, before paying you tick a box agreeing the 7-day cancellation does not apply once downloaded. Please read Level 1 free before deciding.")}<br>
     {Z("全套 36 本另有我們自己的 12 個月退費保證，和上面的法定規定是兩回事，見<a href='#our-promise'>「我們的保證」</a>。", "The full set of 36 also carries our own 12-month refund promise, which is separate from the legal rule above; see 'our promise'.")}</p>
   </div>
 </section>
@@ -1185,8 +1192,8 @@ def grammar_page():
     out.append(f"""<section class="section" style="padding:6px 0 0">
   <div class="wrap">
     <p class="bp-fine">{Z("家庭自用，可以自己印。學校或補習班要全班用，請先 <a href='" + LINE + "' target='_blank' rel='noopener'>LINE 問我們</a>。", "For family use; print it yourself. For a whole class, ask us on LINE first.")}<br>
-    {Z("這是數位內容，付款後立刻提供下載；依《通訊交易解除權合理例外情事適用準則》第 2 條第 5 款，按下購買即表示你同意不適用七天解除權。請先下載免費的第 1 頁再決定。",
-       "This is digital content delivered right after payment; under Article 2(5) of the rules on exceptions to the 7-day cancellation right, clicking buy means you agree the 7-day cancellation does not apply. Please download the free page 1 before deciding.")}</p>
+    {Z("這是數位內容，付款後立刻提供下載；依《通訊交易解除權合理例外情事適用準則》第 2 條第 5 款，" + ("付款前會請你勾選同意：下載後不適用七天解除權。" if PAY == "newebpay" else "按下購買即表示你同意不適用七天解除權。") + "請先下載免費的第 1 頁再決定。",
+       "This is digital content delivered right after payment; under Article 2(5) of the rules on exceptions to the 7-day cancellation right, before paying you tick a box agreeing the 7-day cancellation does not apply once downloaded. Please download the free page 1 before deciding.")}</p>
   </div>
 </section>
 """)
