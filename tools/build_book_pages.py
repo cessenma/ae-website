@@ -123,7 +123,17 @@ def n(x):
 
 # ---------------------------------------------------------------- shared pieces
 
-LEMON = """<link rel="preconnect" href="https://americanenglish.lemonsqueezy.com">
+# 2026-12-04 (Chris: "lets implement the new system. its ready"): buy buttons go to OUR checkout, /pay/buy/<product>
+# (ae-checkout Worker → NewebPay 藍新金流: Chinese page, NT$, card / Apple Pay / Google Pay). books_store.json keeps the
+# Lemon Squeezy links; data/checkout_products.json maps each to its NewebPay product. Lemon Squeezy survives only as the
+# international-card link on the /pay/buy/ page. "lemon" = the old overlay checkout.
+PAY = "newebpay"
+_CP = json.load(open(os.path.join(SITE, "data", "checkout_products.json"), encoding="utf-8"))
+def tw(url):
+    """The NewebPay checkout for a Lemon Squeezy link ('' stays '')."""
+    return _CP["buy"] + _CP["ls_to_product"][url.split("?")[0].rstrip("/").split("/")[-1]] if url else ""
+
+LEMON = "" if PAY == "newebpay" else """<link rel="preconnect" href="https://americanenglish.lemonsqueezy.com">
 <script src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>
 <script>(function(){
 var L=null,T=null;
@@ -402,6 +412,9 @@ def buy(url, label, kind, item, price, cls="btn btn-yellow"):
     """A checkout button, or a greyed 即將開放 when Chris has not sent that variant's link yet."""
     if not url:   # the label stays, greyed out; one 即將開放 note sits above the price cards (SOON)
         return f'<span class="btn btn-outline bp-soon" aria-disabled="true">{esc(label)}</span>'
+    if PAY == "newebpay":
+        return (f'<a class="{cls}" href="{esc(tw(url))}" '
+                f'data-book="{kind}" data-book-item="{esc(item)}" data-book-price="{price}">{esc(label)}</a>')
     sep = "&" if "?" in url else "?"
     return (f'<a class="{cls} lemonsqueezy-button" href="{esc(url)}{sep}checkout[billing_address][country]=TW" '
             f'data-book="{kind}" data-book-item="{esc(item)}" data-book-price="{price}">{esc(label)}</a>')
@@ -428,6 +441,17 @@ def pay_safe(kind, price, waiver=False):
            Z("付款頁是英文的，下面有每一格的中文說明。", "The payment page is in English; a Chinese guide to each field is below."),
            Z(f"畫面上寫新台幣，實際以美元扣款（例如 NT${price} 約 US${usd}，依當天匯率）。信用卡帳單上會是美元金額和英文的商店名稱，多數銀行會另收約 1.5% 的國外交易手續費。", f"The page shows NT dollars, but the card is charged in US dollars (e.g. NT${price} is about US${usd}, at the day's rate). Your card statement will show a US-dollar amount and an English merchant name, and most banks add a foreign-transaction fee of about 1.5%."),
            Z("付款完成，下載連結立刻寄到你填的 email。沒收到先看垃圾信匣，再 LINE 我們。", "Once you pay, the download link is emailed right away to the address you entered. If it doesn't arrive, check your spam folder, then message us on LINE.")]
+    if PAY == "newebpay":
+        pay = [Z("付款由藍新金流（NewebPay）處理，它是台灣的金流公司。卡號直接在藍新的付款頁輸入，我們看不到你的卡號。",
+                 "Payment is handled by NewebPay (藍新金流), a Taiwanese payment company. You enter your card on NewebPay's page; we never see your card number."),
+               Z("付款頁是中文的，可以用信用卡、Apple Pay 或 Google Pay。",
+                 "The payment page is in Chinese; you can pay by credit card, Apple Pay or Google Pay."),
+               Z(f"以新台幣扣款，NT${price} 就是 NT${price}，帳單上是台灣的商店，沒有國外交易手續費。",
+                 f"You are charged in NT dollars: NT${price} is NT${price}. Your statement shows a Taiwanese merchant, with no foreign-transaction fee."),
+               Z("付款完成，頁面馬上出現下載按鈕，點了就能下載。",
+                 "Once you pay, the page shows the download buttons right away."),
+               Z("用國外發行的信用卡？付款頁上有「國際信用卡付款」的連結。",
+                 "Card issued outside Taiwan? The payment page has an “international card” link.")]
     if waiver:
         # The exam-pack pages had no word on the 7-day cancellation right (audit 11-17: 2 of 144 selling pages).
         # Same sentence as the readers and grammar pages, which carry it in their own fine print.
@@ -443,15 +467,24 @@ def pay_safe(kind, price, waiver=False):
               ("Pay with PayPal", Z("有 PayPal 帳戶的話，也可以改用 PayPal 付款", "if you have a PayPal account you can pay with PayPal instead")),
               ("Pay NT$…", Z("確認金額後按下去，就完成付款", "check the amount, then press to pay"))]
     rows = "".join(f'<tr><th lang="en">{esc(a)}</th><td>{b}</td></tr>' for a, b in fields)
+    if PAY == "newebpay":   # the payment page is Chinese now: no field-by-field guide
+        return (f'<div class="bp-safe" id="pay-safe">{line}<div class="bp-safe-grid">'
+                f'<div><h3 id="你是向誰買">{Z("你是向誰買", "who you are buying from")}</h3><ul>{"".join(f"<li>{x}</li>" for x in who)}</ul></div>'
+                f'<div><h3 id="線上付款會看到什麼">{Z("線上付款會看到什麼", "what you will see when you pay online")}</h3><ul>{"".join(f"<li>{x}</li>" for x in pay)}</ul></div></div></div>')
     return (f'<div class="bp-safe" id="pay-safe">{line}<div class="bp-safe-grid">'
             f'<div><h3 id="你是向誰買">{Z("你是向誰買", "who you are buying from")}</h3><ul>{"".join(f"<li>{x}</li>" for x in who)}</ul></div>'
             f'<div><h3 id="線上刷卡會看到什麼">{Z("線上刷卡會看到什麼", "what you will see when you pay by card")}</h3><ul>{"".join(f"<li>{x}</li>" for x in pay)}</ul></div></div>'
             f'<details class="bp-fields"><summary>{Z("英文付款頁每一格怎麼填", "how to fill in each box on the English payment page")}</summary>'
             f'<table><tbody>{rows}</tbody></table></details></div>')
 
-PAY_QA = ("付款安全嗎？付款頁為什麼是英文的？", "Is paying safe? Why is the payment page in English?",
+_PAY_QA_LEMON = ("付款安全嗎？付款頁為什麼是英文的？", "Is paying safe? Why is the payment page in English?",
           "刷卡由美國金流公司 Stripe 旗下的 Lemon Squeezy 處理，卡號加密後直接交給它，我們看不到。這家公司的付款頁沒有繁體中文，所以是英文的，頁面最下面有每一格的中文說明；實際以美元扣款，帳單上會是美元金額。不想線上刷卡，可以按「用 LINE 訂購（可轉帳）」。我們是新北市政府立案的補習班（社補教社字第115026號），教室在板橋中正路。",
           "Card payments are handled by Lemon Squeezy, owned by the US payments company Stripe; your card number goes to it encrypted and we never see it. Its payment page has no Traditional Chinese, so it is in English, and there is a Chinese guide to each field at the bottom of the page; the charge is in US dollars, so your statement shows a US-dollar amount. If you would rather not pay by card online, tap “Order on LINE (bank transfer)”. We are a cram school registered with the New Taipei City Government (社補教社字第115026號), with a classroom on Zhongzheng Road in Banqiao.")
+
+PAY_QA = (("付款安全嗎？可以用什麼付款？", "Is paying safe? How can I pay?",
+           "付款由台灣的金流公司藍新金流（NewebPay）處理，卡號直接在它的付款頁輸入，我們看不到。可以用信用卡、Apple Pay 或 Google Pay，以新台幣扣款，沒有國外交易手續費；付款完成，頁面馬上出現下載按鈕。不想線上付款，可以按「用 LINE 訂購（可轉帳）」。我們是新北市政府立案的補習班（社補教社字第115026號），教室在板橋中正路。",
+           "Payment is handled by the Taiwanese payment company NewebPay (藍新金流); you enter your card on its page and we never see it. You can pay by credit card, Apple Pay or Google Pay, charged in NT dollars with no foreign-transaction fee; once you pay, the page shows the download buttons. If you would rather not pay online, tap “Order on LINE (bank transfer)”. We are a cram school registered with the New Taipei City Government (社補教社字第115026號), with a classroom on Zhongzheng Road in Banqiao.")
+          if PAY == "newebpay" else _PAY_QA_LEMON)
 
 def soon(live):
     """While no checkout link is set, one line says buying online opens soon (the buttons are greyed)."""
@@ -479,6 +512,8 @@ def h2(eyebrow, hid, text, color=""):
 # the most attention", "super simple"): one line, the options as radio rows, LINE 購買 / 線上刷卡. The detail (which
 # level, which stage) is picked on the checkout page, which lists every variant. Uses the site-wide .pkm styles.
 def ls_url(u):
+    if PAY == "newebpay":
+        return tw(u)
     return u + ("&" if "?" in u else "?") + "checkout[billing_address][country]=TW" if u else ""
 
 def buy_strip(kind, product_zh, text, opts, under=""):
@@ -493,7 +528,7 @@ def buy_strip(kind, product_zh, text, opts, under=""):
     <aside class="pkm" id="buy-box">
       <p class="pkm-t">{text}</p>
       <div class="pkm-tiers" role="radiogroup" aria-label="{Z("選方案", "choose")}">{chips}</div>
-      <p class="pkm-a"><a href="{esc(line(lab0, pr0))}" target="_blank" rel="noopener" class="pkm-line" data-book="{kind}" data-book-item="line-{k0}" data-book-price="{pr0}">{Z("LINE 購買", "buy on LINE")}</a><a href="{esc(ls_url(u0))}" class="pkm-card" data-book="{kind}" data-book-item="{k0}" data-book-price="{pr0}">{Z("線上刷卡", "pay by card")}</a></p>
+      <p class="pkm-a"><a href="{esc(line(lab0, pr0))}" target="_blank" rel="noopener" class="pkm-line" data-book="{kind}" data-book-item="line-{k0}" data-book-price="{pr0}">{Z("LINE 購買", "buy on LINE")}</a><a href="{esc(ls_url(u0))}" class="pkm-card" data-book="{kind}" data-book-item="{k0}" data-book-price="{pr0}">{Z("線上付款", "pay online") if PAY == "newebpay" else Z("線上刷卡", "pay by card")}</a></p>
     </aside>{under}
   </div>
 </section>
@@ -805,6 +840,8 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
           (Z("可以印出來嗎？", "Can I print it?"),
            Z("可以，家裡自己用都沒問題。PDF 是 A5 大小（一般 A4 對折的大小），印在 A4 紙上選「符合頁面」就行。", "Yes, for your own family. The PDF is A5 (half of A4); print on A4 with 'fit to page'.")),
           (Z("怎麼付款、多久拿到？", "How do I pay, and when do I get it?"),
+           Z("按「線上付款」，在藍新金流的中文付款頁用信用卡、Apple Pay 或 Google Pay 付款，以新台幣扣款，不用註冊。付款完成，頁面馬上出現下載按鈕。", "Tap 'pay online' and pay on NewebPay's Chinese payment page by card, Apple Pay or Google Pay, in NT dollars; no account needed. Once you pay, the page shows the download buttons.")
+           if PAY == "newebpay" else
            Z("在這一頁按購買，用信用卡付款（不會跳到別的網站，也不用註冊）。付款完成，下載連結會立刻寄到你填的 email。", "Click buy on this page and pay by card (you stay on this page; no account). When payment goes through, the download link goes straight to the email you entered.")),
           (Z(PAY_QA[0], PAY_QA[1]), Z(PAY_QA[2], PAY_QA[3])),
           (Z("翻頁電子書在手機上能看嗎？", "Does the flip book work on a phone?"),

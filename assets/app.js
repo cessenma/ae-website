@@ -346,7 +346,7 @@
     // book_tap tells which page sends readers to the books; a checkout link also tells Meta.
     var bk = e.target.closest ? e.target.closest('a[data-book]') : null;
     if(bk){
-      var item = bk.getAttribute('data-book-item') || '', buy = /lemonsqueezy\.com/.test(bk.getAttribute('href') || '');
+      var item = bk.getAttribute('data-book-item') || '', buy = /lemonsqueezy\.com|\/pay\/buy\//.test(bk.getAttribute('href') || '');
       if(typeof window.gtag === 'function') window.gtag('event', 'book_tap', { product: bk.getAttribute('data-book'), item: item, page_path: location.pathname, link_text: buy ? 'checkout' : item });
       try{ if(buy && window.fbq) fbq('track', 'InitiateCheckout', { content_name: bk.getAttribute('data-book') + '_' + item, content_category: 'books', currency: 'TWD', value: Number(bk.getAttribute('data-book-price')) || 0 }); }catch(_){}
     }
