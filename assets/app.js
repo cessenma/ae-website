@@ -544,7 +544,8 @@
       +'.aepay-bg{position:absolute;inset:0;background:rgba(26,39,82,.45)}'
       +'.aepay-sheet{position:relative;background:#fff;border-radius:18px;width:min(560px,94vw);max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-shadow:0 20px 60px rgba(0,0,0,.25)}'
       +'.aepay-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 6px 18px;background:#fff;border-bottom:1px solid #eef1f5}'
-      +'.aepay-top b{font-size:15px;color:#1A2752}'
+      +'.aepay-ttl{display:flex;align-items:center;gap:9px;min-width:0}.aepay-ttl svg{flex:none}'
+      +'.aepay-ttl b{display:block;font-size:15px;color:#1A2752;line-height:1.25}.aepay-ttl small{display:block;font-size:12px;color:#5b6675;line-height:1.3}'
       +'.aepay-x{width:40px;height:40px;border-radius:50%;border:0;background:#f1f3f6;color:#1A2752;font-size:24px;line-height:40px;cursor:pointer;padding:0}'
       +'.aepay iframe{display:block;width:100%;height:560px;border:0;opacity:0;transition:opacity .15s}.aepay.ready iframe{opacity:1}'
       +'.aepay-load{position:absolute;left:0;right:0;top:120px;text-align:center;color:#5b6675;font-weight:700}.aepay.ready .aepay-load{display:none}'
@@ -562,8 +563,10 @@
     style(); last=a;
     box=document.createElement('div'); box.className='aepay';
     box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','線上付款');
-    box.innerHTML='<div class="aepay-bg"></div><div class="aepay-sheet"><div class="aepay-top"><b>線上付款</b>'
-      +'<button type="button" class="aepay-x" aria-label="關閉">×</button></div><div class="aepay-load">載入中…</div><iframe title="線上付款"></iframe></div>';
+    box.innerHTML='<div class="aepay-bg"></div><div class="aepay-sheet"><div class="aepay-top"><div class="aepay-ttl">'
+      +'<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="#15803d"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#15803d" stroke-width="2.2"/><circle cx="12" cy="15.3" r="1.7" fill="#fff"/></svg>'
+      +'<div><b>藍新金流 NewebPay 安全付款</b><small>卡號直接交給藍新金流，不經過我們</small></div></div>'
+      +'<button type="button" class="aepay-x" aria-label="關閉">×</button></div><div class="aepay-load">載入中…</div><iframe title="藍新金流 NewebPay 安全付款"></iframe></div>';
     frame=box.querySelector('iframe');
     frame.addEventListener('load', function(){ if(box) box.classList.add('ready'); });
     frame.src=href+(href.indexOf('?')<0?'?':'&')+'embed=1';
