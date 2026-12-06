@@ -6,3 +6,10 @@
 # committing would add the full ~351 MB to history again on every rebuild.
 # The zips are uploaded to Hostinger by hand; the delivery page itself IS tracked.
 pack-*/files/
+
+# Free Chris and Cora flip books, Levels 2–12 (12-06): audio/ and pages/ (~1 GB) are served from R2 by the
+# ae-checkout Worker on these same URLs; only index.html + readalong.json are tracked. Level 1 stays fully in git.
+chris-and-cora-readers/read/[2-9][abc]/audio/
+chris-and-cora-readers/read/[2-9][abc]/pages/
+chris-and-cora-readers/read/1[0-2][abc]/audio/
+chris-and-cora-readers/read/1[0-2][abc]/pages/

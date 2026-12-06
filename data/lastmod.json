@@ -68,8 +68,8 @@
 "hash": "87bdb769d3f89fad1302d21951c3d3c0"
 },
 "assets/downloads/ae-boy-who-cried-wolf-story-a4.pdf": {
-"date": "2026-11-27",
-"hash": "c3c401d3421472c553159c881f7aabb9"
+"date": "2026-12-06",
+"hash": "4ac97d88eaffde11ae1b6004d1b3da07"
 },
 "assets/downloads/ae-breakfast-shop-english-menu-a4.pdf": {
 "date": "2026-11-18",
@@ -104,16 +104,16 @@
 "hash": "989e6f0c70f590f25067126fdcbfab25"
 },
 "assets/downloads/ae-chris-and-cora-reading-chart-a4.pdf": {
-"date": "2026-11-27",
-"hash": "41cadbee3da17cf5ff72e4112da123bd"
+"date": "2026-12-06",
+"hash": "b6c403bf1233aeee968b44d9f20a9d2e"
 },
 "assets/downloads/ae-christmas-english-a4.pdf": {
 "date": "2026-11-18",
 "hash": "149a4d70c6353d7eb50e759307293bd3"
 },
 "assets/downloads/ae-cinderella-story-a4.pdf": {
-"date": "2026-11-27",
-"hash": "c8cc3d13a004ee6b6a8fd278177dc4f1"
+"date": "2026-12-06",
+"hash": "d3a322bfbb518259ba8dfe377dcbd12d"
 },
 "assets/downloads/ae-colors-flashcards-a4.pdf": {
 "date": "2026-10-01",
@@ -424,8 +424,8 @@
 "hash": "cd01631f48e075b5543027f537866c4e"
 },
 "assets/downloads/ae-nian-monster-story-a4.pdf": {
-"date": "2026-11-27",
-"hash": "c248a8b86fe3ac6579a58f0fa799e9d3"
+"date": "2026-12-06",
+"hash": "ee620ee28f2e24f33e8aa65b3731b539"
 },
 "assets/downloads/ae-night-market-english-a4.pdf": {
 "date": "2026-11-18",
@@ -508,16 +508,16 @@
 "hash": "55ae2e2d741522c502d997bd387f4e51"
 },
 "assets/downloads/ae-three-little-pigs-story-a4.pdf": {
-"date": "2026-11-27",
-"hash": "53a21187242ef9b5ab9bafa46774a495"
+"date": "2026-12-06",
+"hash": "31bc4e7673354532a7303cc892559c87"
 },
 "assets/downloads/ae-time-english-a4.pdf": {
 "date": "2026-11-18",
 "hash": "6e4bd8b80d53109bf868f1fddc6608d4"
 },
 "assets/downloads/ae-tortoise-and-hare-story-a4.pdf": {
-"date": "2026-11-27",
-"hash": "acf356e487d8ffbb0d22f8b5325f1737"
+"date": "2026-12-06",
+"hash": "dc6e22f4e0b7ed9c7100dd83f73c4d9c"
 },
 "assets/downloads/ae-travel-english-a4.pdf": {
 "date": "2026-11-18",
@@ -924,8 +924,44 @@
 "hash": "f04d3cddd49a39eaf988baa5853ea848"
 },
 "chris-and-cora-readers": {
-"date": "2026-12-04",
-"hash": "35a3aeecf292aec186baeba0df1df7d9"
+"date": "2026-12-06",
+"hash": "e4787b703cf8576248eb2ba4165de263"
+},
+"chris-and-cora-readers/read/10a": {
+"date": "2026-12-06",
+"hash": "9eabac86ce4ca21782638e3cde2ed58b"
+},
+"chris-and-cora-readers/read/10b": {
+"date": "2026-12-06",
+"hash": "cb0dea32bb15883e1929c85af53413e9"
+},
+"chris-and-cora-readers/read/10c": {
+"date": "2026-12-06",
+"hash": "2d19792102b2e12619f188732a1ea453"
+},
+"chris-and-cora-readers/read/11a": {
+"date": "2026-12-06",
+"hash": "a0185f6bea6b5ba3269f513e6aa5e912"
+},
+"chris-and-cora-readers/read/11b": {
+"date": "2026-12-06",
+"hash": "66d4b4c5ded3d8f2d2a0433e76da4891"
+},
+"chris-and-cora-readers/read/11c": {
+"date": "2026-12-06",
+"hash": "524f2b21ca3b3390ba8f4f0b8ce5d880"
+},
+"chris-and-cora-readers/read/12a": {
+"date": "2026-12-06",
+"hash": "61a5a43ce22fa71441cea1087299801d"
+},
+"chris-and-cora-readers/read/12b": {
+"date": "2026-12-06",
+"hash": "e41768c15f33374c991cd722469073ac"
+},
+"chris-and-cora-readers/read/12c": {
+"date": "2026-12-06",
+"hash": "df28b28e00862af1371a6d8cff8a61a7"
 },
 "chris-and-cora-readers/read/1a": {
 "date": "2026-11-11",
@@ -936,8 +972,104 @@
 "hash": "e5e5cf1370febcf576eaf0817cadd01c"
 },
 "chris-and-cora-readers/read/1c": {
-"date": "2026-11-11",
-"hash": "5307f6b7672b54f37327c64135ef75f6"
+"date": "2026-12-06",
+"hash": "081c67e8d53862583ae94c314f0412af"
+},
+"chris-and-cora-readers/read/2a": {
+"date": "2026-12-06",
+"hash": "34752509bd7327c80c800ee1719a8e69"
+},
+"chris-and-cora-readers/read/2b": {
+"date": "2026-12-06",
+"hash": "3b3c7163c144f5d0f191ee326341ee09"
+},
+"chris-and-cora-readers/read/2c": {
+"date": "2026-12-06",
+"hash": "d2f73041dfc47500e98b67540cee1cab"
+},
+"chris-and-cora-readers/read/3a": {
+"date": "2026-12-06",
+"hash": "9e4c71b208c233612ce1caca72a00e01"
+},
+"chris-and-cora-readers/read/3b": {
+"date": "2026-12-06",
+"hash": "2e65922cf268d19f8adff8b126d6d200"
+},
+"chris-and-cora-readers/read/3c": {
+"date": "2026-12-06",
+"hash": "fed0185f5fff148eaaf0e88f42a6737b"
+},
+"chris-and-cora-readers/read/4a": {
+"date": "2026-12-06",
+"hash": "60b0b4f05ae162895db677c105f01a21"
+},
+"chris-and-cora-readers/read/4b": {
+"date": "2026-12-06",
+"hash": "bdd968f091b3a858831b46278639bb82"
+},
+"chris-and-cora-readers/read/4c": {
+"date": "2026-12-06",
+"hash": "0e9e97753bac57ca0918fbac50c91baa"
+},
+"chris-and-cora-readers/read/5a": {
+"date": "2026-12-06",
+"hash": "04794d05272551f1c36516cfe5ecced0"
+},
+"chris-and-cora-readers/read/5b": {
+"date": "2026-12-06",
+"hash": "eea2a4766919a47080f3a1057a0c6a33"
+},
+"chris-and-cora-readers/read/5c": {
+"date": "2026-12-06",
+"hash": "23dda46105eb448df90c3e598be7deb4"
+},
+"chris-and-cora-readers/read/6a": {
+"date": "2026-12-06",
+"hash": "1598070c7de193f762d82f7c97c66e0d"
+},
+"chris-and-cora-readers/read/6b": {
+"date": "2026-12-06",
+"hash": "18f727d6a4ca3e236070347c61ae0be5"
+},
+"chris-and-cora-readers/read/6c": {
+"date": "2026-12-06",
+"hash": "67de47ab79400e7d2f88d7122f29dc63"
+},
+"chris-and-cora-readers/read/7a": {
+"date": "2026-12-06",
+"hash": "6a91f25e247c15ed3eeb830a5790e0c3"
+},
+"chris-and-cora-readers/read/7b": {
+"date": "2026-12-06",
+"hash": "4d17a3239780a169be6b0b47b818bc3b"
+},
+"chris-and-cora-readers/read/7c": {
+"date": "2026-12-06",
+"hash": "210634081dbd9d358b0cc4b2fc90887a"
+},
+"chris-and-cora-readers/read/8a": {
+"date": "2026-12-06",
+"hash": "d54a1ace7cc6b1943c880dd8bbfe3b0f"
+},
+"chris-and-cora-readers/read/8b": {
+"date": "2026-12-06",
+"hash": "be8f356d40c6a929c2e7c5a2ee8439b7"
+},
+"chris-and-cora-readers/read/8c": {
+"date": "2026-12-06",
+"hash": "c149a1cd5a07161a60fa1f029ae92257"
+},
+"chris-and-cora-readers/read/9a": {
+"date": "2026-12-06",
+"hash": "8433332ded8f536cfc47b520f6ee66b2"
+},
+"chris-and-cora-readers/read/9b": {
+"date": "2026-12-06",
+"hash": "8945a6744da7fd9fb58776eeb584fc9f"
+},
+"chris-and-cora-readers/read/9c": {
+"date": "2026-12-06",
+"hash": "a27268dae22f9d27e3a8cc29861bbb4f"
 },
 "christmas-english": {
 "date": "2026-11-28",
@@ -1116,56 +1248,56 @@
 "hash": "7fc5b5815e2bcddcaf0f24ab5fb6ba0c"
 },
 "english-reading-comprehension": {
-"date": "2026-11-27",
+"date": "2026-12-06",
 "hash": "dc593b1a484fd056a34604d5c9bd37ba"
 },
 "english-reading-comprehension/level-1": {
-"date": "2026-11-27",
-"hash": "0d245bd3ee34329465d5f9c3fd501a19"
+"date": "2026-12-06",
+"hash": "467f317f66a885e1fd1b706b3227d613"
 },
 "english-reading-comprehension/level-10": {
-"date": "2026-11-27",
-"hash": "efe03d437d392124f1af5904f86c7e89"
+"date": "2026-12-06",
+"hash": "e79b2d4c42fbf9c71591f0ff30c720a9"
 },
 "english-reading-comprehension/level-11": {
-"date": "2026-11-27",
-"hash": "5d066aa51b337a8b715d10a48a4c2444"
+"date": "2026-12-06",
+"hash": "48026ba78c3dbfe3d7ffa5db50d460a8"
 },
 "english-reading-comprehension/level-12": {
-"date": "2026-11-27",
-"hash": "37c42d6801157fdafdf82e43cd473603"
+"date": "2026-12-06",
+"hash": "12bda963794e6f7366d6e709ec9f067e"
 },
 "english-reading-comprehension/level-2": {
-"date": "2026-11-27",
-"hash": "86f6f8278caf80dc07fadbf302a9a1b5"
+"date": "2026-12-06",
+"hash": "e46a43f34fdc38315dc718f19ca0dcb3"
 },
 "english-reading-comprehension/level-3": {
-"date": "2026-11-27",
-"hash": "5d272bc21740254c7f1e699c058a88c3"
+"date": "2026-12-06",
+"hash": "7461cee0095daafe80311e39629a92aa"
 },
 "english-reading-comprehension/level-4": {
-"date": "2026-11-27",
-"hash": "7bf0fa0884642e6901ceedeb595f5300"
+"date": "2026-12-06",
+"hash": "e1d1f90a3f25ac5dcbd188f2fdbaf231"
 },
 "english-reading-comprehension/level-5": {
-"date": "2026-11-27",
-"hash": "c26e0ae1d401184c4fdd540f808574c4"
+"date": "2026-12-06",
+"hash": "2157712b4a04783f5f930ecf4b073030"
 },
 "english-reading-comprehension/level-6": {
-"date": "2026-11-27",
-"hash": "d11e07dc38ef24930e2b93ed4487a0c5"
+"date": "2026-12-06",
+"hash": "d1395e2caee906eda207a059ab1aeca2"
 },
 "english-reading-comprehension/level-7": {
-"date": "2026-11-27",
-"hash": "1ca1b6b3ab8c97ab4a854aee9308fd80"
+"date": "2026-12-06",
+"hash": "4781554f58403215ee13a0bf66a40f97"
 },
 "english-reading-comprehension/level-8": {
-"date": "2026-11-27",
-"hash": "c88a096e623a4d0ef04ad61abaf668ba"
+"date": "2026-12-06",
+"hash": "c0b8a3ad1230fc21968d6f68999b9dbc"
 },
 "english-reading-comprehension/level-9": {
-"date": "2026-11-27",
-"hash": "79147d1610b85f83d94fc0bf28c49c7d"
+"date": "2026-12-06",
+"hash": "3d754ee16ebdbd7554b46fdcc05bd00c"
 },
 "english-reading-practice": {
 "date": "2026-10-19",
@@ -1188,28 +1320,28 @@
 "hash": "3d4712fc83428e26fb0d5201a8d7ada1"
 },
 "english-stories": {
-"date": "2026-11-27",
-"hash": "99e8e65dffb6cb06c7d385a692edb001"
+"date": "2026-12-06",
+"hash": "756abf8d10a8b63aa32d3bfc739148f0"
 },
 "english-stories/boy-who-cried-wolf": {
-"date": "2026-11-27",
-"hash": "2558703f06a338907a6063fe4d6f4077"
+"date": "2026-12-06",
+"hash": "aa1a9e087032bf53902760421b111de8"
 },
 "english-stories/cinderella": {
-"date": "2026-11-27",
-"hash": "2dbcd92543c777625d4d96632f13a8f4"
+"date": "2026-12-06",
+"hash": "91c0712327f953ee652bea9af6ccf3f6"
 },
 "english-stories/nian-monster": {
-"date": "2026-11-27",
-"hash": "5ca92e621b577baa5a7c14da0397ad14"
+"date": "2026-12-06",
+"hash": "b3e8922a052562a9f5f9def6dd804d9e"
 },
 "english-stories/three-little-pigs": {
-"date": "2026-11-27",
-"hash": "ed6ef9f2cfff8059231621d3e256b842"
+"date": "2026-12-06",
+"hash": "74f930d57bf3817a676ec8bd1eedbbce"
 },
 "english-stories/tortoise-and-hare": {
-"date": "2026-11-27",
-"hash": "13d4d70724a34e7c3209c48d0ef3145f"
+"date": "2026-12-06",
+"hash": "b757ff1024bf1f7d1d50198e07d8691c"
 },
 "english-story-repetition": {
 "date": "2026-10-26",
@@ -1698,6 +1830,10 @@
 "how-to-verify-foreign-teacher-credentials": {
 "date": "2026-10-13",
 "hash": "58ab999b6c5a047e877320986dc1995b"
+},
+"icrt": {
+"date": "2026-12-06",
+"hash": "4b56c52e16acb394eb1e49f46e4dd7c2"
 },
 "icrt-english-radio": {
 "date": "2026-10-22",

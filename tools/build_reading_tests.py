@@ -191,7 +191,7 @@ def test_page(L, Q, total):
     <div class="cta-box reveal" id="rtNext" hidden style="margin-top:26px">
       <span class="eyebrow eyebrow-yellow">{Z("讀完整本", "read the whole book")}</span>
       <h2 id="讀完整本" style="margin-top:14px">{Z(f"故事還沒完：<em lang=\"en\">{esc(title)}</em> 一共 20 頁", f"the story goes on: {title} has 20 pages")}</h2>
-      <p class="body" style="max-width:560px;margin:16px auto 0">{Z(f"Chris and Cora 分級讀本教孩子自己讀英文：12 級 36 本，故事在台灣、用學校的教育部字表，每本都可以邊聽邊讀。第 1 級 3 本整本免費讀。", "The Chris and Cora graded readers teach your child to read English on their own: 12 levels, 36 books set in Taiwan, using the school's MOE word list, all with read-aloud. Level 1 (3 books) is free in full.")}</p>
+      <p class="body" style="max-width:560px;margin:16px auto 0">{Z(f"Chris and Cora 分級讀本教孩子自己讀英文：12 級 36 本，故事在台灣、用學校的教育部字表，每本都可以邊聽邊讀。36 本全部免費讀。", "The Chris and Cora graded readers teach your child to read English on their own: 12 levels, 36 books set in Taiwan, using the school's MOE word list, all with read-aloud. All 36 are free.")}</p>
       <div class="cta-row"><a class="btn btn-primary" href="/{READERS}/" data-book="readers" data-book-item="reading-test-{L}">{Z("看 36 本怎麼教孩子讀英文", "see how the 36 books teach your child to read English")}</a>{nxt}</div>
     </div>
     <p class="body center" style="margin-top:18px;font-size:14px">{prv}{" ・ " if prv else ""}<a href="/{HUB}/">{Z("全部 12 級閱讀測驗", "all 12 reading tests")}</a></p>
