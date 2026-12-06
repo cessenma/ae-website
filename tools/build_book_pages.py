@@ -1336,6 +1336,7 @@ def library_page():
 # unfair to sponsors). One short address to give on air; English first (ICRT is an English station), Chinese for parents.
 # Says nothing about prices or classes: the page exists to hand out the books.
 ICRT = "icrt"
+ICRT_KEY = "icrt-fm100"   # public by design: lets /icrt/ visitors open Levels 4–12 (ae-checkout Worker secret ICRT_KEY)
 
 def icrt_page():
     _page[0] = "icrt"
@@ -1360,9 +1361,9 @@ def icrt_page():
           Every story is set in Taiwan: a night market, riding a scooter, a rainy week, a school sports race. Apart from the characters' names,
           every word comes from the Ministry of Education's 1,200-word list that Taiwanese schools teach.
           Each book reads itself aloud and lights up every word, at 0.5x to 1.25x speed, so a parent who doesn't speak English can still read along.
-          <b>All 36 are free: the first 9 right here, no sign-up; the other 27 by messaging us on LINE.</b></p>
-        <p class="body reveal d2">{Z("36 本分級讀本，12 級，由在板橋教書的美國合格老師編寫。故事都發生在台灣；除了角色名字，每個字都來自學校教的教育部 1,200 字表。每本都會唸給孩子聽，唸到的字會亮起來，速度可以放慢。36 本都免費：前 9 本在這裡直接讀，其他 27 本加 LINE 索取。",
-            "36 graded readers in 12 levels, written by a US-licensed teacher in Banqiao. The stories are set in Taiwan; apart from names, every word is from the MOE 1,200 list taught at school. Each book reads aloud, lighting up each word, and can be slowed down. All 36 free: the first 9 right here, the other 27 on request through LINE.")}</p>
+          <b>All 36 are free, right on this page. No sign-up, no ads.</b></p>
+        <p class="body reveal d2">{Z("36 本分級讀本，12 級，由在板橋教書的美國合格老師編寫。故事都發生在台灣；除了角色名字，每個字都來自學校教的教育部 1,200 字表。每本都會唸給孩子聽，唸到的字會亮起來，速度可以放慢。36 本都在這一頁，全部免費，不用註冊。",
+            "36 graded readers in 12 levels, written by a US-licensed teacher in Banqiao. The stories are set in Taiwan; apart from names, every word is from the MOE 1,200 list taught at school. Each book reads aloud, lighting up each word, and can be slowed down. All 36 are on this page, free, with no sign-up.")}</p>
         <div class="bp-cta reveal d2"><a class="btn btn-primary" href="/{READERS}/read/1a/" data-book="readers" data-book-item="icrt-1a">{Z("從第 1 本開始讀", "start with book 1")}</a>
           <a class="btn btn-outline" href="/assets/downloads/{CHART}" data-book="readers" data-book-item="icrt-chart">{Z("下載閱讀進度表 PDF", "download the reading chart PDF")}</a></div>
       </div>
@@ -1387,23 +1388,18 @@ def icrt_page():
 </section>
 """)
     rows = []
-    for L in range(1, OPEN_LEVELS + 1):
-        bk = "".join(f'<a href="/{READERS}/read/{L}{x}/" data-book="readers" data-book-item="icrt-{L}{x}"><img src="/assets/img/readers/covers/{L}{x}.webp" alt="{esc(books[f"{L}{x}"]["title"])}" width="320" height="454" loading="lazy" decoding="async">'
+    for L in range(1, 13):
+        q = f"?k={ICRT_KEY}" if L > OPEN_LEVELS else ""   # Levels 4–12 need a key; this page hands out its own
+        bk = "".join(f'<a href="/{READERS}/read/{L}{x}/{q}" data-book="readers" data-book-item="icrt-{L}{x}"><img src="/assets/img/readers/covers/{L}{x}.webp" alt="{esc(books[f"{L}{x}"]["title"])}" width="320" height="454" loading="lazy" decoding="async">'
                      f'<span lang="en">{esc(books[f"{L}{x}"]["title"])}</span></a>' for x in "abc")
-        pdf = " · ".join(f'<a class="pdf" style="display:inline" href="/{READERS}/read/{L}{x}/{L}{x}.pdf" target="_blank" rel="noopener" data-book="readers" data-book-item="icrt-pdf-{L}{x}">{L}{x}</a>' for x in "abc")
-        rows.append(f'<div class="ic-row"><h3 lang="en">Level {L}</h3><div class="bk">{bk}</div><p style="margin:8px 0 0;font-size:12.5px;color:#64748b">PDF: {pdf}</p></div>')
+        pdf = " · ".join(f'<a class="pdf" style="display:inline" href="/{READERS}/read/{L}{x}/{L}{x}.pdf{q}" target="_blank" rel="noopener" data-book="readers" data-book-item="icrt-pdf-{L}{x}">{L}{x}</a>' for x in "abc")
+        rows.append(f'<div class="ic-row"><h3 lang="en">Level {L}</h3><div class="bk">{bk}</div><p style="margin:8px 0 0;font-size:12.5px;color:#64748b">PDF: {pdf} · '
+                    f'<a href="/{READERS}/read/zip/{L}a-c.zip{q}" data-book="readers" data-book-item="icrt-zip-{L}">zip ({ZIP_MB[L]} MB)</a></p></div>')
     out.append(f"""<section class="section" id="books">
   <div class="wrap">
-    {h2("Levels 1–3: read now", "levels-1-3", "Levels 1–3: <em>read now</em>", "green")}
-    <p class="body center" style="max-width:62ch;margin:10px auto 0">{Z("點封面打開來讀，按「▶ 聽故事」邊聽邊讀；PDF 可以下載印出來。", "Click a cover to read; press '▶ listen to the story' to read along. The PDFs can be downloaded and printed.")}</p>
+    {h2("All 36 books", "all-36-books", "All <em>36 books</em>", "green")}
+    <p class="body center" style="max-width:62ch;margin:10px auto 0">{Z("點封面打開來讀，按「▶ 聽故事」邊聽邊讀；每本的 PDF 和整級 zip 都可以下載。", "Click a cover to read; press '▶ listen to the story' to read along. Every book's PDF and each level's zip can be downloaded.")}</p>
     <div class="ic-lv reveal">{"".join(rows)}</div>
-    <div class="cta-box reveal" style="margin-top:28px">
-      <span class="eyebrow eyebrow-green" lang="en">Levels 4–12</span>
-      <h2 style="margin-top:14px" lang="en">27 more books, <em>free on LINE</em></h2>
-      <p class="body" style="max-width:560px;margin:16px auto 0" lang="en">Add our LINE (@americanenglish) and send "readers". We'll send you a link that opens Levels 4–12, with the read-aloud and PDFs.</p>
-      <p class="body" style="max-width:560px;margin:8px auto 0">{Z("加 LINE（@americanenglish），說「我要讀本」，我們傳連結給你，第 4–12 級都可以讀。", "Add our LINE (@americanenglish), say 'I'd like the readers', and we send a link that opens Levels 4–12.")}</p>
-      <div class="cta-row"><a class="btn btn-primary" href="{LINE}" target="_blank" rel="noopener" data-book="readers" data-book-item="icrt-line">{Z("加 LINE 索取", "ask on LINE")}</a></div>
-    </div>
     <p class="bp-fine center" style="margin-top:22px" lang="en">Free for families, schools and classrooms; please don't sell them. More about the series, the research behind it and the reading tips:
       <a href="/{READERS}/">Chris and Cora graded readers</a>.<br>Made by American English (埃森美語), a registered English school in Banqiao, New Taipei (license no. 115026).</p>
   </div>
