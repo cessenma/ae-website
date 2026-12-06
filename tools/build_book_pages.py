@@ -61,6 +61,10 @@ CORE, CORE_10PLUS, CORE_MEDIAN = 300, 287, 27   # core words; core words met 10+
 # Levels 2–12 keep only index.html + readalong.json in git: their audio/ and pages/ live in R2 and the ae-checkout
 # Worker serves them on the same URLs (route /chris-and-cora-readers/read/*), so the repo stays small (.gitignore).
 FREE = tuple(f"{L}{x}" for L in range(1, 13) for x in "abc")
+# 12-06 (later, Chris: "offer levels 1a-3c on the website … the others if they ask via LINE"): Levels 1–3 are open;
+# Levels 4–12 are still free but the Worker opens them only with the private link Chris sends on LINE (BOOKS_KEY).
+OPEN_LEVELS = 3
+OPEN = tuple(c for c in FREE if int(c[:-1]) <= OPEN_LEVELS)
 ZIP_MB = {1: 40, 2: 50, 3: 61, 4: 82, 5: 107, 6: 117, 7: 147, 8: 165, 9: 183, 10: 177, 11: 179, 12: 183}   # R2 readers/<n>a-c.zip, filled in below when the local zips exist
 _zd = os.path.expanduser("~/Downloads/AE-lemon-upload/readers")
 for _L in range(1, 13):
@@ -103,7 +107,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 x.addEventListener("click",close);bg.addEventListener("click",close);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box.classList.contains("on"))close()});
 addEventListener("message",e=>{if(e.origin!==location.origin)return;if(e.data==="ae-close-book")close();
- if(e.data==="ae-go-buy"){close();setTimeout(()=>{const b=document.getElementById("buy");if(b)b.scrollIntoView({behavior:"smooth"})},400)}});})()</script>"""
+ if(e.data==="ae-go-buy"){close();setTimeout(()=>{const b=document.getElementById("more-books")||document.getElementById("buy");if(b)b.scrollIntoView({behavior:"smooth"})},400)}});})()</script>"""
 
 FAN_JS = """<script>(()=>{const f=document.currentScript.previousElementSibling;
 if(!f||!f.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -581,13 +585,13 @@ def readers_page():
     # 11-27 (Chris: "market this like hooked on phonics. like this will teach your kid to read"): the page leads with
     # what the series is FOR (teaching a child to read English), sold as a 12-level program with one routine and a free
     # first level. It says what the program does and how; it promises no result or timetable. The 12-month refund is the back-stop.
-    title = Z("教孩子讀英文：Chris and Cora 分級讀本，36 本全部免費｜埃森美語",
-              "Teach your child to read English: Chris and Cora graded readers, all 36 free | American English")
+    title = Z("教孩子讀英文：Chris and Cora 分級讀本，36 本免費｜埃森美語",
+              "Teach your child to read English: Chris and Cora graded readers, 36 books free | American English")
     desc = Z(f"教孩子自己讀英文的 12 級分級讀本：36 本，先聽、跟著讀、再自己讀，每天 10–15 分鐘。"
-             f"故事在台灣，用到教育部 1,200 字表的 {n(cum[-1])} 個字。36 本全部免費：線上邊聽邊讀，也可以下載 PDF。",
+             f"故事在台灣，用到教育部 1,200 字表的 {n(cum[-1])} 個字。36 本都免費：第 1–3 級線上邊聽邊讀，第 4–12 級加 LINE 索取。",
              f"A 12-level graded reader series that teaches a child to read English on their own: 36 books, each one listen, read along, "
-             f"then read alone; 10–15 minutes a day suggested. Stories set in Taiwan, using {n(cum[-1])} of the words on the MOE 1,200 list. All 36 are free: read and listen online, or download the PDFs.")
-    og_t = Z("教孩子自己讀英文：Chris and Cora 分級讀本，12 級 36 本，全部免費", "Teach your child to read English: Chris and Cora graded readers, 12 levels, 36 books, all free")
+             f"then read alone; 10–15 minutes a day suggested. Stories set in Taiwan, using {n(cum[-1])} of the words on the MOE 1,200 list. All 36 are free: Levels 1–3 to read and listen online, Levels 4–12 on request through LINE.")
+    og_t = Z("教孩子自己讀英文：Chris and Cora 分級讀本，12 級 36 本，免費", "Teach your child to read English: Chris and Cora graded readers, 12 levels, 36 books, free")
     ld = [{"@context": "https://schema.org", "@type": "BookSeries", "@id": f"{ORIGIN}/chris-and-cora-readers/#series", "url": f"{ORIGIN}/chris-and-cora-readers/",
            "name": "Chris and Cora 英語分級讀本（12 級 36 冊）", "description": strip(desc), "inLanguage": "en", "isAccessibleForFree": True,
            "numberOfItems": 36, "publisher": {"@id": ORIGIN + "/#organization"},
@@ -611,7 +615,7 @@ def readers_page():
             "It starts at one sentence a page and builds, level by level, to full paragraphs. Every book is the same three steps: listen, read along, then read alone; we suggest 10–15 minutes a day. All 36 stories are set in Taiwan; apart from the characters' names, every word is one that school teaches (the Ministry of Education's 1,200-word list).")}</p>
         <div class="bp-cta reveal d2"><a class="btn btn-primary" href="#read-book" data-book="readers" data-book-item="free">{Z("免費開始第 1 級", "start Level 1 free")}</a>
           <a class="btn btn-outline" href="#levels">{Z("看 12 級 36 本", "see all 12 levels")}</a></div>
-        <div class="bp-facts reveal d2"><span>{Z("每天 10–15 分鐘", "10–15 minutes a day")}</span><span>{Z("會唸給孩子聽", "reads aloud to your child")}</span><span>{Z("36 本全部免費", "all 36 free")}</span><span>{Z("3 歲起陪讀", "from age 3, read together")}</span></div>
+        <div class="bp-facts reveal d2"><span>{Z("每天 10–15 分鐘", "10–15 minutes a day")}</span><span>{Z("會唸給孩子聽", "reads aloud to your child")}</span><span>{Z("36 本都免費", "all 36 free")}</span><span>{Z("3 歲起陪讀", "from age 3, read together")}</span></div>
       </div>
       <div class="bp-fan" aria-hidden="true">{fan}</div>{FAN_JS}
     </div>
@@ -621,9 +625,11 @@ def readers_page():
 
     # 12-06: the buy strip became a free strip: all 36 books, no sign-up
     out.append(f"""<section class="section" id="free" style="padding:18px 0 0">
-  <div class="wrap"><div class="bp-free reveal"><div><b>{Z("36 本全部免費。", "All 36 books are free.")}</b>
-    {Z("線上翻頁讀、按「▶ 聽故事」邊聽邊讀，也可以下載 PDF 印出來。不用註冊，不用留資料。", "Turn the pages online, press '▶ listen to the story' to read along, or download the PDFs to print. No sign-up, no personal details.")}</div>
-    <a class="btn btn-primary" href="#read-book" data-book="readers" data-book-item="free-strip">{Z("從第 1 級開始", "start at Level 1")}</a></div></div>
+  <div class="wrap"><div class="bp-free reveal"><div><b>{Z("36 本都免費。", "All 36 books are free.")}</b>
+    {Z(f"第 1–{OPEN_LEVELS} 級 {len(OPEN)} 本在網站上直接讀、邊聽邊讀、下載 PDF。第 {OPEN_LEVELS + 1}–12 級 {36 - len(OPEN)} 本：加我們的 LINE，說「我要讀本」，我們把連結傳給你。",
+       f"Levels 1–{OPEN_LEVELS} ({len(OPEN)} books): read, listen and download the PDFs right on the site. Levels {OPEN_LEVELS + 1}–12 ({36 - len(OPEN)} books): add our LINE, say 'I'd like the readers', and we send you the link.")}</div>
+    <span class="cta-row" style="margin:0"><a class="btn btn-primary" href="#read-book" data-book="readers" data-book-item="free-strip">{Z("從第 1 級開始", "start at Level 1")}</a>
+    <a class="btn btn-outline" href="{LINE}" target="_blank" rel="noopener" data-book="readers" data-book-item="line-strip">{Z("LINE 索取第 4–12 級", "get Levels 4–12 on LINE")}</a></span></div></div>
 </section>
 """)
 
@@ -743,8 +749,8 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
         <p>{Z("這套書的插圖是用 AI 繪圖工具畫的，這一點我們直接告訴你。", "The pictures in these books were drawn with AI image tools, and we tell you so plainly.")}</p></div>
       <div class="bp-pc"><span class="bp-pk">{Z("故事與編排", "stories and format")}</span><b>{Z("故事由美國合格教師編寫", "The stories are written by a US-licensed teacher")}</b>
         <p>{Z("每一本的故事、用字順序和版面編排，都由持有美國正式教師執照的老師編寫，方法依據下面 6 篇已發表的閱讀與字彙研究。", "The story, the order of the words and the page format of every book are written by a teacher who holds a US teaching licence, using methods from the 6 published reading and vocabulary studies below.")}</p></div>
-      <div class="bp-pc gu"><span class="bp-pk">{Z("免費", "free")}</span><b>{Z("36 本全部免費，不用註冊", "All 36 free, no sign-up")}</b>
-        <p>{Z("線上讀、聽故事、下載 PDF 都免費。家裡、學校、補習班都可以用、可以印給孩子；請不要拿去販售。", "Reading online, listening and downloading the PDFs are all free. Families, schools and cram schools may use and print them for children; please do not sell them.")}</p>
+      <div class="bp-pc gu"><span class="bp-pk">{Z("免費", "free")}</span><b>{Z("36 本都免費", "All 36 free")}</b>
+        <p>{Z(f"第 1–{OPEN_LEVELS} 級在網站上直接讀；第 {OPEN_LEVELS + 1}–12 級加 LINE 索取，一樣免費。家裡、學校、補習班都可以用、可以印給孩子；請不要拿去販售。", f"Levels 1–{OPEN_LEVELS} read right on the site; Levels {OPEN_LEVELS + 1}–12 on request through LINE, just as free. Families, schools and cram schools may use and print them for children; please do not sell them.")}</p>
         <a class="btn btn-primary" href="#read-book" data-book="readers" data-book-item="promise-free">{Z("從第 1 級開始", "start at Level 1")}</a></div>
     </div>
     <ul class="bp-studies reveal">{st}</ul>
@@ -761,9 +767,9 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
         f'<span class="hb-go">{Z("▶ 打開來讀", "open and read")}</span></a>' for c in FREE[:3])
     out.append(f"""<section class="section" id="read-book">
   <div class="wrap">
-    {h2(Z("全部免費", "all free"), "36-本全部免費讀", Z("36 本全部免費，<em>從第 1 級開始</em>", "all 36 free: start at Level 1"))}
-    <p class="body center" style="max-width:62ch;margin:14px auto 0">{Z("點一本書打開來讀。按「▶ 聽故事」，唸到的字會亮起來、自動翻頁；速度可以選 0.5～1.25 倍。其他 33 本在下面的「12 級一覽」，每一本都可以直接打開、下載 PDF。",
-        "Click a book to open it. Press '▶ listen to the story': each word lights up as it is read and the page turns; the speed can be 0.5x to 1.25x. The other 33 are under 'all 12 levels' below; every one opens right away, with a PDF to download.")}</p>
+    {h2(Z("免費讀", "free to read"), "免費讀從第-1-級開始", Z("免費讀，<em>從第 1 級開始</em>", "free to read: start at Level 1"))}
+    <p class="body center" style="max-width:62ch;margin:14px auto 0">{Z("點一本書打開來讀。按「▶ 聽故事」，唸到的字會亮起來、自動翻頁；速度可以選 0.5～1.25 倍。第 1–3 級的 9 本都在下面的「12 級一覽」，可以直接打開、下載 PDF；第 4–12 級加 LINE 索取。",
+        "Click a book to open it. Press '▶ listen to the story': each word lights up as it is read and the page turns; the speed can be 0.5x to 1.25x. All 9 books of Levels 1–3 are under 'all 12 levels' below, ready to open, with PDFs; Levels 4–12 on request through LINE.")}</p>
     <div class="bp-shelf reveal">{shelf}</div>
     <p class="body center" style="margin-top:22px">{Z("想知道孩子讀懂多少？<a href='/english-reading-comprehension/'>12 級免費閱讀測驗</a>：讀一段故事，回答幾題，立刻對答案。", "Want to know how much your child understands? 12 free reading tests (link): read a story, answer a few questions, check right away.")}</p>
   </div>
@@ -797,6 +803,9 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
     # the 12 levels
     def free_links(L):
         bs = [f"{L}{x}" for x in "abc"]
+        if L > OPEN_LEVELS:
+            return (f'<div class="cta-row" style="justify-content:flex-start;margin-top:12px"><a class="btn btn-yellow" href="{LINE}" target="_blank" rel="noopener" data-book="readers" data-book-item="line-{L}">{Z(f"LINE 免費索取第 {L} 級", f"get Level {L} free on LINE")}</a></div>'
+                    f'<p class="bp-dl">{Z("加 LINE 說「我要讀本」，我們傳連結給你，第 4–12 級都可以讀。", "Add our LINE and say \'I\'d like the readers\'; we send a link that opens Levels 4–12.")}</p>')
         read = "".join(f'<a class="btn btn-yellow" href="/{READERS}/read/{c}/" data-open="{c}" data-cover="/assets/img/readers/covers/{c}.webp" data-title="{esc(books[c]["title"])}" data-book="readers" data-book-item="free-{c}">{Z(f"讀 {c}", f"read {c}")}</a>' for c in bs)
         pdf = "・".join(f'<a href="/{READERS}/read/{c}/{c}.pdf" target="_blank" rel="noopener" data-book="readers" data-book-item="pdf-{c}">{c} PDF</a>' for c in bs)
         return (f'<div class="cta-row" style="justify-content:flex-start;margin-top:12px">{read}</div>'
@@ -824,6 +833,18 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
 </section>
 """)
 
+    # 12-06: Levels 4–12 on request through LINE (the readers page's 第 x 級以後 pill scrolls here)
+    out.append(f"""<section class="section bg-soft" id="more-books">
+  <div class="wrap"><div class="cta-box reveal">
+    <span class="eyebrow eyebrow-green">{Z("第 4–12 級", "Levels 4–12")}</span>
+    <h2 style="margin-top:14px">{Z("讀完第 3 級？<em>LINE 跟我們拿下一本</em>", "finished Level 3? get the next book on LINE")}</h2>
+    <p class="body" style="max-width:560px;margin:16px auto 0">{Z("第 4–12 級還有 27 本，一樣免費。加我們的 LINE，說「我要讀本」，我們把連結傳給你；打開一次，之後在同一台裝置上都能讀、能聽、能下載 PDF。",
+        "Levels 4–12 hold 27 more books, just as free. Add our LINE and say 'I'd like the readers'; we send you the link. Open it once and that device can read, listen and download the PDFs from then on.")}</p>
+    <div class="cta-row"><a class="btn btn-primary" href="{LINE}" target="_blank" rel="noopener" data-book="readers" data-book-item="line-more">{Z("加 LINE 索取", "ask on LINE")}</a></div>
+  </div></div>
+</section>
+""")
+
     # reading together
     steps = [Z("<b>先看圖，用中文聊也可以。</b>右頁整頁插圖就是故事，先問孩子「你看到什麼？」", "Look at the picture first; talking in Chinese is fine. The full-page picture is the story: ask 'what do you see?'"),
              Z("<b>大人指著字慢慢讀，孩子跟著讀。</b>第二遍換孩子讀，大人只在卡住的時候幫忙。", "The adult points and reads slowly, the child reads along. The second time the child reads; help only when stuck."),
@@ -842,8 +863,8 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
     # how the free books can be used (12-06)
     out.append(f"""<section class="section" style="padding:6px 0 0">
   <div class="wrap">
-    <p class="bp-fine">{Z("每本書都可以在網站上翻頁讀、邊聽邊讀，也可以下載 PDF（A5，可以自己印）。想在沒有網路的電腦上讀，可以下載整級的 zip（含翻頁電子書和錄音），解壓縮後點開 index.html。",
-        "Every book can be read on the site with the pages turning and the audio, or downloaded as a PDF (A5, print it yourself). To read on a computer without internet, download a whole level as a zip (flip books and recordings included), unzip it and open index.html.")}<br>
+    <p class="bp-fine">{Z("第 1–3 級每本書都可以在網站上翻頁讀、邊聽邊讀，也可以下載 PDF（A5，可以自己印）。想在沒有網路的電腦上讀，可以下載整級的 zip（含翻頁電子書和錄音），解壓縮後點開 index.html。第 4–12 級用 LINE 傳給你的連結打開，用法一樣。",
+        "Every Level 1–3 book can be read on the site with the pages turning and the audio, or downloaded as a PDF (A5, print it yourself). To read on a computer without internet, download a whole level as a zip (flip books and recordings included), unzip it and open index.html. Levels 4–12 open from the link we send on LINE and work the same way.")}<br>
     {Z("家庭、學校和補習班都可以免費使用、印給學生。請保留書上的書名和「埃森美語」，不要拿去販售，也不要放到其他網站給人下載；想連結的話，連到這一頁就好。",
        "Families, schools and cram schools may use them free and print them for students. Please keep the book titles and the school's name on them, do not sell them, and do not offer them for download on other sites; if you want to share them, link to this page.")}</p>
   </div>
@@ -853,8 +874,8 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
     # FAQ
     w1 = words(1)
     qa = [(Z("孩子還不會讀英文，可以開始嗎？", "My child cannot read English yet. Can we start?"),
-           Z(f"可以，第 1 級就是寫給剛開始讀的孩子。一頁只有一兩句，每本 {min(w1)}–{max(w1)} 字，而且可以先聽再讀。認得字母、學過一點自然發音的孩子可以跟著讀；還不認得字母的孩子，先由大人陪著聽故事、看圖。36 本都免費，試了就知道。",
-             f"Yes: Level 1 is written for a child who is just starting. One or two sentences a page, {min(w1)}–{max(w1)} words a book, and you can listen before reading. A child who knows the letters and some phonics can read along; one who does not know the letters yet starts by listening and looking at the pictures with an adult. all 36 books are free, so try and see.")),
+           Z(f"可以，第 1 級就是寫給剛開始讀的孩子。一頁只有一兩句，每本 {min(w1)}–{max(w1)} 字，而且可以先聽再讀。認得字母、學過一點自然發音的孩子可以跟著讀；還不認得字母的孩子，先由大人陪著聽故事、看圖。第 1 級免費，試了就知道。",
+             f"Yes: Level 1 is written for a child who is just starting. One or two sentences a page, {min(w1)}–{max(w1)} words a book, and you can listen before reading. A child who knows the letters and some phonics can read along; one who does not know the letters yet starts by listening and looking at the pictures with an adult. Level 1 is free, so try and see.")),
           (Z("36 本要讀多久？", "How long do the 36 books take?"),
            Z("照孩子的速度就好。一週讀順一本是 36 週，一週兩本是 18 週。重點是同一本讀到順再換下一本，不是趕進度。",
              "Go at your child's pace. One book a week until it reads smoothly is 36 weeks; two a week is 18 weeks. What matters is reading each book until it is smooth before moving on, not rushing.")),
@@ -865,8 +886,10 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
            Z("有。36 本的翻頁電子書都可以按「聽故事」：唸到哪個字、哪個字就亮起來，唸完自動翻頁（目前是 AI 語音）。速度可以選 0.5、0.75、1 或 1.25 倍，每一種速度都是事先做好的錄音，放慢了聲音一樣清楚。下載整級的 zip 後，在電腦上不用網路也能聽。PDF 檔本身沒有聲音。",
              "Yes. All 36 flip books have 'listen to the story': each word lights up as it is read and the page turns by itself (an AI voice for now). The speed can be 0.5x, 0.75x, 1x or 1.25x; each speed is a recording made ahead of time, so the voice stays just as clear when slowed down. After downloading a level's zip it works offline on a computer. The PDF files themselves have no sound.")),
           (Z("真的全部免費嗎？", "Is it really all free?"),
-           Z("是。36 本都可以在網站上讀、聽，也可以下載 PDF 和整級的 zip，不用註冊、不用留資料，書裡也沒有廣告。我們是板橋的英文補習班，這套書是寫給孩子讀的。",
-             "Yes. All 36 can be read and listened to on the site, and the PDFs and whole-level zips can be downloaded: no sign-up, no personal details, and no ads in the books. We are an English school in Banqiao; the series is written for children to read.")),
+           Z("是。第 1–3 級 9 本在網站上直接讀、聽、下載，不用註冊；第 4–12 級 27 本加我們的 LINE、說一聲「我要讀本」，我們傳連結給你，一樣免費，書裡也沒有廣告。我們是板橋的英文補習班，這套書是寫給孩子讀的。",
+             "Yes. Levels 1–3 (9 books) can be read, heard and downloaded on the site with no sign-up; for Levels 4–12 (27 books), add our LINE and say 'I'd like the readers' and we send you the link, just as free, with no ads in the books. We are an English school in Banqiao; the series is written for children to read.")),
+          (Z("為什麼第 4 級以後要用 LINE 拿？", "Why are Levels 4 and up through LINE?"),
+           Z("我們想知道是誰在讀、讀到哪一級，孩子卡住的時候，也可以直接在 LINE 問老師。", "We'd like to know who is reading and how far they have got, and when a child gets stuck you can ask a teacher directly on LINE.")),
           (Z("老師可以在課堂上用嗎？", "Can teachers use them in class?"),
            Z("可以。學校和補習班都可以免費使用、印給學生。請保留書上的書名和「埃森美語」，不要拿去販售。", "Yes. Schools and cram schools may use them free and print them for students. Please keep the book titles and the school's name on them, and do not sell them.")),
           (Z("插圖和故事是誰做的？", "Who made the pictures and the stories?"),
@@ -885,9 +908,9 @@ el.textContent="0"+suf;requestAnimationFrame(f)}})}}),{{threshold:.35}});s.query
 <section class="section bg-blue">
   <div class="wrap">
     <div class="cta-box reveal">
-      <span class="eyebrow eyebrow-green">{Z("全部免費", "all free")}</span>
+      <span class="eyebrow eyebrow-green">{Z("免費", "free")}</span>
       <h2 id="從第-1-級開始讀" style="margin-top:14px">{Z("從第 1 級，<em>開始讀</em>", "start reading at Level 1")}</h2>
-      <p class="body" style="max-width:560px;margin:16px auto 0">{Z("36 本全部免費。從第 1 級的 <i lang='en'>This Is Bobo!</i> 開始，在網站上直接翻頁讀，按「聽故事」邊聽邊讀，唸到的字會亮起來。不用下載也不用留資料。", "All 36 are free. Start with Level 1's This Is Bobo!: turn the pages on the site, press 'listen to the story' and read along as each word lights up. No download, no sign-up.")}</p>
+      <p class="body" style="max-width:560px;margin:16px auto 0">{Z("從第 1 級的 <i lang='en'>This Is Bobo!</i> 開始，在網站上直接翻頁讀，按「聽故事」邊聽邊讀，唸到的字會亮起來。第 1–3 級不用下載也不用留資料；讀完了，LINE 跟我們拿第 4–12 級。", "Start with Level 1's This Is Bobo!: turn the pages on the site, press 'listen to the story' and read along as each word lights up. Levels 1–3 need no download and no sign-up; when you finish, get Levels 4–12 from us on LINE.")}</p>
       <div class="cta-row"><a class="btn btn-primary" href="#read-book" data-book="readers" data-book-item="free">{Z("免費開始第 1 級", "start Level 1 free")}</a>
       <a class="btn btn-outline" href="{LINE}" target="_blank" rel="noopener">{Z("LINE 問我們", "ask us on LINE")}</a></div>
     </div>
@@ -960,7 +983,8 @@ def free_book(code, nxt):
         shutil.copy2(os.path.join(FLIP_SRC, "lib", f), os.path.join(SITE, READERS, "read", "lib", f))
     t = open(os.path.join(src, "index.html"), encoding="utf-8").read()
     t = t.replace('<html lang="en">', '<html lang="zh-Hant-TW">')
-    nx = (f'<a class="nx" href="/{READERS}/read/{nxt}/" data-book="readers" data-book-item="next-{nxt}">下一本 &#8250;</a>' if nxt else
+    nx = (f'<a class="nx" href="/{READERS}/#more-books" data-book="readers" data-book-item="after-open">第 {OPEN_LEVELS + 1} 級以後 &#8250;</a>' if code == OPEN[-1] else
+          f'<a class="nx" href="/{READERS}/read/{nxt}/" data-book="readers" data-book-item="next-{nxt}">下一本 &#8250;</a>' if nxt else
           f'<a class="nx" href="/{READERS}/#levels" data-book="readers" data-book-item="after-36">36 本都讀完了 &#8250;</a>')
     old = t[t.index('<span class="lvl">'):t.index("</header>")]
     t = t.replace(old, old + nx, 1)
@@ -975,7 +999,7 @@ def free_book(code, nxt):
     ga += ("<script>if(window.self!==window.top)document.addEventListener('DOMContentLoaded',function(){"
            "document.documentElement.classList.add('embed');"
            "document.querySelectorAll('header a').forEach(function(a){if(a.classList.contains('nx')&&a.href.indexOf('/read/')>=0){a.href+='?in=1';return}"
-           "a.addEventListener('click',function(e){e.preventDefault();window.top.postMessage('ae-close-book',location.origin)})});});</script>\n")
+           "a.addEventListener('click',function(e){e.preventDefault();window.top.postMessage(a.href.indexOf('#more-books')>0?'ae-go-buy':'ae-close-book',location.origin)})});});</script>\n")
     # opened from the readers page's hardcover (?o=1): the cover has just swung open, so start on the first spread
     ga += ("<script>if(/[?&]o=1/.test(location.search))addEventListener('load',function(){setTimeout(function(){"
            "try{pf.turnToPage(1)}catch(e){}},60)});</script>\n")
@@ -1280,6 +1304,33 @@ def write_gloss():
     open(GLOSS_OUT, "w", encoding="utf-8").write("\n".join(L))
     print("  gloss:", GLOSS_OUT, sum(len(v) for v in GLOSS.values()), "strings")
 
+# ---------------------------------------------------------------- /chris-and-cora-readers/read/all/ : Levels 4–12 (12-06)
+# The page Chris's LINE link opens (…/read/all/?k=BOOKS_KEY). The ae-checkout Worker lets it, and Levels 4–12, through
+# only with that key (then a cookie). noindex; not in the sitemap.
+def library_page():
+    _page[0] = READERS
+    books = {b["code"]: b for b in R["books"]}
+    title = Z("Chris and Cora 分級讀本：全部 36 本", "Chris and Cora readers: all 36 books")
+    h = head(f"{READERS}/read/all", title, title, title, title, "/assets/img/readers/og-all-36.jpg", 1600, 1200, "covers", [], "")
+    h = h.replace("<title>", "<meta name='robots' content='noindex,nofollow'>\n<title>", 1)
+    rows = []
+    for L in range(1, 13):
+        bk = "".join(f'<a href="/{READERS}/read/{L}{x}/" data-book="readers" data-book-item="lib-{L}{x}"><img src="/assets/img/readers/covers/{L}{x}.webp" alt="{esc(books[f"{L}{x}"]["title"])}" width="320" height="454" loading="lazy" decoding="async">'
+                     f'<span lang="en">{esc(books[f"{L}{x}"]["title"])}</span></a>' for x in "abc")
+        pdf = " · ".join(f'<a class="pdf" style="display:inline" href="/{READERS}/read/{L}{x}/{L}{x}.pdf" target="_blank" rel="noopener">{L}{x}</a>' for x in "abc")
+        rows.append(f'<div class="ic-row"><h3>{Z(f"第 {L} 級", f"Level {L}")}</h3><div class="bk">{bk}</div><p style="margin:8px 0 0;font-size:12.5px;color:#64748b">PDF: {pdf} · '
+                    f'<a href="/{READERS}/read/zip/{L}a-c.zip">{Z(f"整級 zip 約 {ZIP_MB[L]} MB", f"level zip, about {ZIP_MB[L]} MB")}</a></p></div>')
+    return h + f"""<section class="section">
+  <div class="wrap">
+    {h2(Z("12 級 36 本", "all 12 levels"), "全部-36-本", Z("Chris and Cora <em>全部 36 本</em>", "Chris and Cora: all 36 books"), "green")}
+    <p class="body center" style="max-width:62ch;margin:10px auto 0">{Z("謝謝你加 LINE！這個連結在這台裝置上會一直有效。點封面打開來讀，按「▶ 聽故事」邊聽邊讀；PDF 和整級 zip 可以下載。請不要把連結公開貼出去。",
+        "Thanks for adding us on LINE! This link keeps working on this device. Click a cover to read; press '▶ listen to the story' to read along; the PDFs and level zips can be downloaded. Please don't post the link publicly.")}</p>
+    <div class="ic-lv">{"".join(rows)}</div>
+    <p class="bp-fine center" style="margin-top:22px">{Z("家庭、學校和補習班都可以免費使用、印給學生；請保留書名和「埃森美語」，不要拿去販售。有問題直接在 LINE 問我們。", "Free for families, schools and cram schools to use and print for students; keep the titles and the school's name, and do not sell them. Questions: ask us on LINE.")}</p>
+  </div>
+</section>
+""" + FOOT
+
 # ---------------------------------------------------------------- /icrt/ : a page for ICRT listeners (12-06)
 # Chris pitches the free series to ICRT FM100 (GM Tim Berge, 12-03 reply: a paid product can't be promoted free,
 # unfair to sponsors). One short address to give on air; English first (ICRT is an English station), Chinese for parents.
@@ -1309,9 +1360,9 @@ def icrt_page():
           Every story is set in Taiwan: a night market, riding a scooter, a rainy week, a school sports race. Apart from the characters' names,
           every word comes from the Ministry of Education's 1,200-word list that Taiwanese schools teach.
           Each book reads itself aloud and lights up every word, at 0.5x to 1.25x speed, so a parent who doesn't speak English can still read along.
-          <b>All 36 are free. No sign-up, no ads.</b></p>
-        <p class="body reveal d2">{Z("36 本分級讀本，12 級，由在板橋教書的美國合格老師編寫。故事都發生在台灣；除了角色名字，每個字都來自學校教的教育部 1,200 字表。每本都會唸給孩子聽，唸到的字會亮起來，速度可以放慢。全部免費，不用註冊。",
-            "36 graded readers in 12 levels, written by a US-licensed teacher in Banqiao. The stories are set in Taiwan; apart from names, every word is from the MOE 1,200 list taught at school. Each book reads aloud, lighting up each word, and can be slowed down. All free, no sign-up.")}</p>
+          <b>All 36 are free: the first 9 right here, no sign-up; the other 27 by messaging us on LINE.</b></p>
+        <p class="body reveal d2">{Z("36 本分級讀本，12 級，由在板橋教書的美國合格老師編寫。故事都發生在台灣；除了角色名字，每個字都來自學校教的教育部 1,200 字表。每本都會唸給孩子聽，唸到的字會亮起來，速度可以放慢。36 本都免費：前 9 本在這裡直接讀，其他 27 本加 LINE 索取。",
+            "36 graded readers in 12 levels, written by a US-licensed teacher in Banqiao. The stories are set in Taiwan; apart from names, every word is from the MOE 1,200 list taught at school. Each book reads aloud, lighting up each word, and can be slowed down. All 36 free: the first 9 right here, the other 27 on request through LINE.")}</p>
         <div class="bp-cta reveal d2"><a class="btn btn-primary" href="/{READERS}/read/1a/" data-book="readers" data-book-item="icrt-1a">{Z("從第 1 本開始讀", "start with book 1")}</a>
           <a class="btn btn-outline" href="/assets/downloads/{CHART}" data-book="readers" data-book-item="icrt-chart">{Z("下載閱讀進度表 PDF", "download the reading chart PDF")}</a></div>
       </div>
@@ -1336,16 +1387,23 @@ def icrt_page():
 </section>
 """)
     rows = []
-    for L in range(1, 13):
+    for L in range(1, OPEN_LEVELS + 1):
         bk = "".join(f'<a href="/{READERS}/read/{L}{x}/" data-book="readers" data-book-item="icrt-{L}{x}"><img src="/assets/img/readers/covers/{L}{x}.webp" alt="{esc(books[f"{L}{x}"]["title"])}" width="320" height="454" loading="lazy" decoding="async">'
                      f'<span lang="en">{esc(books[f"{L}{x}"]["title"])}</span></a>' for x in "abc")
         pdf = " · ".join(f'<a class="pdf" style="display:inline" href="/{READERS}/read/{L}{x}/{L}{x}.pdf" target="_blank" rel="noopener" data-book="readers" data-book-item="icrt-pdf-{L}{x}">{L}{x}</a>' for x in "abc")
         rows.append(f'<div class="ic-row"><h3 lang="en">Level {L}</h3><div class="bk">{bk}</div><p style="margin:8px 0 0;font-size:12.5px;color:#64748b">PDF: {pdf}</p></div>')
     out.append(f"""<section class="section" id="books">
   <div class="wrap">
-    {h2("All 36 books", "all-36-books", "All <em>36 books</em>", "green")}
+    {h2("Levels 1–3: read now", "levels-1-3", "Levels 1–3: <em>read now</em>", "green")}
     <p class="body center" style="max-width:62ch;margin:10px auto 0">{Z("點封面打開來讀，按「▶ 聽故事」邊聽邊讀；PDF 可以下載印出來。", "Click a cover to read; press '▶ listen to the story' to read along. The PDFs can be downloaded and printed.")}</p>
     <div class="ic-lv reveal">{"".join(rows)}</div>
+    <div class="cta-box reveal" style="margin-top:28px">
+      <span class="eyebrow eyebrow-green" lang="en">Levels 4–12</span>
+      <h2 style="margin-top:14px" lang="en">27 more books, <em>free on LINE</em></h2>
+      <p class="body" style="max-width:560px;margin:16px auto 0" lang="en">Add our LINE (@americanenglish) and send "readers". We'll send you a link that opens Levels 4–12, with the read-aloud and PDFs.</p>
+      <p class="body" style="max-width:560px;margin:8px auto 0">{Z("加 LINE（@americanenglish），說「我要讀本」，我們傳連結給你，第 4–12 級都可以讀。", "Add our LINE (@americanenglish), say 'I'd like the readers', and we send a link that opens Levels 4–12.")}</p>
+      <div class="cta-row"><a class="btn btn-primary" href="{LINE}" target="_blank" rel="noopener" data-book="readers" data-book-item="icrt-line">{Z("加 LINE 索取", "ask on LINE")}</a></div>
+    </div>
     <p class="bp-fine center" style="margin-top:22px" lang="en">Free for families, schools and classrooms; please don't sell them. More about the series, the research behind it and the reading tips:
       <a href="/{READERS}/">Chris and Cora graded readers</a>.<br>Made by American English (埃森美語), a registered English school in Banqiao, New Taipei (license no. 115026).</p>
   </div>
@@ -1369,7 +1427,7 @@ def write_pay_safe():
 if __name__ == "__main__":
     write_pay_safe()
     og_images()
-    for slug, fn in ((READERS, readers_page), (GRAMMAR, grammar_page), (ICRT, icrt_page)):
+    for slug, fn in ((READERS, readers_page), (GRAMMAR, grammar_page), (ICRT, icrt_page), (f"{READERS}/read/all", library_page)):
         os.makedirs(os.path.join(SITE, slug), exist_ok=True)
         open(os.path.join(SITE, slug, "index.html"), "w", encoding="utf-8").write(fn())
         print("  wrote", f"{slug}/index.html")
