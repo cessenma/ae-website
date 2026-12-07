@@ -206,6 +206,8 @@ CSS = """
 .bp-card p{margin:0;font-size:14.5px;line-height:1.8;color:var(--text-body)}
 .bp-card .bp-num{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;color:var(--blue);line-height:1;display:block;margin-bottom:8px}
 .bp-stage{display:flex;flex-direction:column}
+.bp-stage .bp-stage-buy{margin-top:auto;align-self:flex-start;min-height:44px;text-transform:none}
+.bp-sheets a{margin:0 2px}
 .bp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
 .bp-stat{background:#fff;border-radius:22px;padding:22px 22px 20px;border:2px solid rgba(26,39,82,.08);box-shadow:0 5px 0 rgba(26,39,82,.06);position:relative;overflow:hidden}
 .bp-stat::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c,var(--blue))}
@@ -552,13 +554,13 @@ def ls_url(u):
         return tw(u)
     return u + ("&" if "?" in u else "?") + "checkout[billing_address][country]=TW" if u else ""
 
-def buy_strip(kind, product_zh, text, opts, under=""):
-    """opts: (item, label, price, checkout url); the first is pre-picked. Returns the whole <section id="buy">."""
+def buy_strip(kind, product_zh, text, opts, under="", pick=0):
+    """opts: (item, label, price, checkout url); opts[pick] is pre-picked. Returns the whole <section id="buy">."""
     def line(label, price):
         return "https://line.me/R/oaMessage/%40americanenglish/?" + urllib.parse.quote(f"我想購買{product_zh}：{strip(label)}（NT${n(price)}）。")
-    chips = "".join(f'<label class="pkm-tier"><input type="radio" name="bs-{kind}"{" checked" if i == 0 else ""} data-item="{k}" data-price="{pr}" '
+    chips = "".join(f'<label class="pkm-tier"><input type="radio" name="bs-{kind}"{" checked" if i == pick else ""} data-item="{k}" data-price="{pr}" '
                     f'data-line="{esc(line(lab, pr))}" data-ls="{esc(ls_url(u))}"><span>{lab}</span><b>NT${n(pr)}</b></label>' for i, (k, lab, pr, u) in enumerate(opts))
-    k0, lab0, pr0, u0 = opts[0]
+    k0, lab0, pr0, u0 = opts[pick]
     return f"""<section class="pkm-sec" id="buy">
   <div class="wrap">
     <aside class="pkm" id="buy-box">
@@ -1154,9 +1156,17 @@ def grammar_page():
     out.append(buy_strip("grammar", "英文文法書",
         Z("想把整學期的文法一次整理好？<b>埃森美語原創英文文法書</b>，每冊附速查表與完整解答：",
           "Want a whole term's grammar in one place? <b>Our own English grammar books</b>, each with its cheat sheet and full answers:"),
-        [("books", Z("一個學程（國小、國中或高中）", "one stage (elementary, junior or senior high)"), P_GBOOKS, STORE["grammar"].get("junior-books", "")),
+        # 12-08: one choice per stage. The single 「一個學程（國小、國中或高中）」 choice always opened the junior-high
+        # set, so elementary and senior-high buyers had no way to pay online (5 checkout opens 12-06/07 left in 3-41 s).
+        [("elementary-books", Z("國小 4 冊（三～六年級）", "elementary, 4 books (Grades 3–6)"), P_GBOOKS, STORE["grammar"].get("elementary-books", "")),
+         ("junior-books", Z("國中 6 冊（國一上～國三下）", "junior high, 6 books (Grade 7 to 9)"), P_GBOOKS, STORE["grammar"].get("junior-books", "")),
+         ("senior-books", Z("高中 6 冊（高一上～學測總複習）", "senior high, 6 books (Grade 10 to the 學測 review)"), P_GBOOKS, STORE["grammar"].get("senior-books", "")),
          ("all-books", Z("全套 16 冊", "all 16 books"), P_GALL, STORE["grammar"].get("all-books", ""))],
-        under=f'<p class="bp-sheets">{Z("只要速查表、不要文法書？", "Cheat sheets only, no books?")}<a href="{esc(ls_url(STORE["grammar"].get("junior-sheets", "")))}" data-book="grammar" data-book-item="sheets" data-book-price="{P_GSHEETS}">{Z(f"速查表 NT${P_GSHEETS} 起 →", f"cheat sheets from NT${P_GSHEETS} →")}</a></p>'))
+        under=(f'<p class="bp-sheets">{Z("只要速查表、不要文法書？", "Cheat sheets only, no books?")}'
+               + "　".join(f'<a href="{esc(ls_url(STORE["grammar"].get(k + "-sheets", "")))}" data-book="grammar" data-book-item="{k}-sheets" data-book-price="{pr}">{lab} NT${n(pr)}</a>'
+                          for k, lab, pr in (("elementary", Z("國小", "elementary"), P_GSHEETS), ("junior", Z("國中", "junior high"), P_GSHEETS),
+                                             ("senior", Z("高中", "senior high"), P_GSHEETS), ("all", Z("全套 16 份", "all 16"), P_GSALL)))
+               + "</p>"), pick=1))
     # the three stages
     info = {"elementary": (Z("國小 句型書 4 冊", "elementary: 4 sentence-pattern books"), Z("三～六年級，每年級一冊", "Grades 3–6, one per grade"),
                            Z("不講文法規則，一頁一個句型，附句型速查卡。",
@@ -1169,7 +1179,10 @@ def grammar_page():
     for key, codes in STAGES:
         name, who, what = info[key]
         cov = "".join(f'<img src="/assets/img/grammar-books/covers/{c}.webp" alt="{esc(B[c]["title"])}" width="300" height="424" loading="lazy" decoding="async">' for c in codes)
-        cards.append(f'<div class="bp-card bp-stage"><span class="bp-tag">{who}</span><b>{name}</b><div class="bp-gcovers">{cov}</div><p>{what}</p></div>')
+        u = STORE["grammar"].get(f"{key}-books", "")
+        buy = (f'<a class="btn btn-outline bp-stage-buy" href="{esc(ls_url(u))}" data-book="grammar" data-book-item="{key}-books" data-book-price="{P_GBOOKS}">'
+               f'{Z(f"買這一套 NT${P_GBOOKS}", f"buy this set NT${P_GBOOKS}")}</a>' if u else "")
+        cards.append(f'<div class="bp-card bp-stage"><span class="bp-tag">{who}</span><b>{name}</b><div class="bp-gcovers">{cov}</div><p>{what}</p>{buy}</div>')
     out.append(f"""<section class="section">
   <div class="wrap">
     {h2(Z("三個學程", "three stages"), "國小國中高中各一套", Z("國小、國中、高中，<em>各一套</em>", "one set each for elementary, junior and senior high"))}
