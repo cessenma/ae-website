@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07 11:02",
+ "checked_at": "2026-12-14 17:52",
  "schools": [
   {
    "key": "pcjh",
@@ -58,7 +58,7 @@
    "note": "",
    "link_ok": true,
    "http": 200,
-   "bytes": 119001,
+   "bytes": 119319,
    "events": [],
    "parse_note": "ValueError: found 1 行事曆 link(s) but no PDF behind any of them"
   }
